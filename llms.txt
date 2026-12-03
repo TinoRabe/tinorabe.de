@@ -1,6 +1,6 @@
 # Tino Rabe
 
-> Freelance Dynamics 365 CRM & Power Platform consultant and Power Pages specialist, based in Laboe near Kiel, Germany. Opens Dynamics 365 securely to customers and partners: customer portals, partner portals and self-service on Dynamics 365 Sales, Customer Service and Field Service. Former Microsoft MVP for Power Pages (2024 to 2026). Works remotely for clients and Microsoft partners in Germany, Austria and Switzerland. Site languages: German and English. Home and service pages exist in both languages (English under /en/); most articles in both.
+> Freelance Dynamics 365 CRM & Power Platform consultant and Power Pages specialist, based in Schönkirchen near Kiel, Germany. Opens Dynamics 365 securely to customers and partners: customer portals, partner portals and self-service on Dynamics 365 Sales, Customer Service and Field Service. Former Microsoft MVP for Power Pages (2024 to 2026). Works remotely for clients and Microsoft partners in Germany, Austria and Switzerland. Site languages: German and English. Home and service pages exist in both languages (English under /en/); most articles in both.
 
 Grown with Dynamics 365 and Power Platform. Known for Power Pages. Delivering across the whole platform.
 
