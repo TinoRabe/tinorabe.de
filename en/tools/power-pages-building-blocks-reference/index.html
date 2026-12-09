@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Power Pages Building Blocks: What Works Without Code</title>
-<meta name="description" content="19 Power Pages design studio building blocks, from forms, lists and table permissions to Power BI, search and agents: what you get without code, where Microsoft Learn draws the line, when you need the management app or code, and what an SPA code site has to build itself.">
+<meta name="description" content="22 Power Pages design studio building blocks, from forms, lists, table and page permissions to Power BI, search and agents: what you get without code, where Microsoft Learn draws the line, when you need the management app or code, and what an SPA code site has to build itself.">
 <link rel="canonical" href="https://tinorabe.de/en/tools/power-pages-building-blocks-reference/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Tino Rabe">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content="Tino Rabe">
 <meta property="og:title" content="Power Pages Building Blocks: What Works Without Code">
-<meta property="og:description" content="19 Power Pages design studio building blocks, from forms, lists and table permissions to Power BI, search and agents: what you get without code, where Microsoft Learn draws the line, when you need the management app or code, and what an SPA code site has to build itself.">
+<meta property="og:description" content="22 Power Pages design studio building blocks, from forms, lists, table and page permissions to Power BI, search and agents: what you get without code, where Microsoft Learn draws the line, when you need the management app or code, and what an SPA code site has to build itself.">
 <meta property="og:url" content="https://tinorabe.de/en/tools/power-pages-building-blocks-reference/">
 <meta property="og:image" content="https://tinorabe.de/assets/img/og/og-default.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Power Pages Building Blocks: What Works Without Code">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power Pages Building Blocks: What Works Without Code">
-<meta name="twitter:description" content="19 Power Pages design studio building blocks, from forms, lists and table permissions to Power BI, search and agents: what you get without code, where Microsoft Learn draws the line, when you need the management app or code, and what an SPA code site has to build itself.">
+<meta name="twitter:description" content="22 Power Pages design studio building blocks, from forms, lists, table and page permissions to Power BI, search and agents: what you get without code, where Microsoft Learn draws the line, when you need the management app or code, and what an SPA code site has to build itself.">
 <meta name="twitter:image" content="https://tinorabe.de/assets/img/og/og-default.png">
 <script type="application/ld+json">
 {
@@ -82,7 +82,7 @@
       "@id": "https://tinorabe.de/en/tools/power-pages-building-blocks-reference/#webpage",
       "url": "https://tinorabe.de/en/tools/power-pages-building-blocks-reference/",
       "name": "Power Pages Building Blocks: What Works Without Code",
-      "description": "19 Power Pages design studio building blocks, from forms, lists and table permissions to Power BI, search and agents: what you get without code, where Microsoft Learn draws the line, when you need the management app or code, and what an SPA code site has to build itself.",
+      "description": "22 Power Pages design studio building blocks, from forms, lists, table and page permissions to Power BI, search and agents: what you get without code, where Microsoft Learn draws the line, when you need the management app or code, and what an SPA code site has to build itself.",
       "isPartOf": { "@id": "https://tinorabe.de/#website" },
       "about": { "@id": "https://tinorabe.de/#person" },
       "primaryImageOfPage": "https://tinorabe.de/assets/img/og/og-default.png",
@@ -376,7 +376,7 @@
       <div>
         <span class="pps-chip">Building blocks reference · verified 1 Dec 2026</span>
         <h1>Power Pages building blocks,<span>and where code begins.</span></h1>
-        <p>19 design studio building blocks, from forms, lists and table permissions to Power BI, search and agents. What you get without code, what needs the management app, where Microsoft Learn draws the line, and what an SPA code site has to build itself.</p>
+        <p>22 design studio building blocks, from forms, lists, table and page permissions to Power BI, search and agents. What you get without code, what needs the management app, where Microsoft Learn draws the line, and what an SPA code site has to build itself.</p>
         <div class="ppb-scale" aria-hidden="true"><span>NO CODE</span><span>CONFIG</span><span>CODE</span></div>
       </div>
       <div class="pps-tile" aria-hidden="true">P</div>
@@ -474,6 +474,10 @@
       studio: 'Six section layouts, spacer, drag and drop.', mgmt: '', code: 'CSS and web templates for custom layouts.',
       limit: 'No drag and drop in sections with flex-direction row-reverse. Header and footer can\'t be dragged.', tags: [],
       spa: 'build', spaNote: 'Pages and style workspace aren\'t available.', src: L + 'getting-started/customize-pages' },
+    { id: 'nav', group: 'Content and layout', name: 'Navigation',
+      studio: 'Pages under Main navigation become menu items by themselves. Move up, move down, make a subpage, or move a page to Other pages to take it out of the menu.', mgmt: 'Extra menus are web link sets. Don\'t change the Default web link set directly: create your own set, then select Sync Configuration.', code: 'A menu in another place, for example on the left, needs a web template.',
+      limit: 'A page a role can\'t open drops out of that role\'s menu. Hiding a page from the menu doesn\'t secure it: set a page permission.', tags: [],
+      spa: 'build', spaNote: 'The pages workspace isn\'t supported. Your own router and menu.', src: L + 'configure/manage-web-links' },
     { id: 'iframe', group: 'Content and layout', name: 'Iframe',
       studio: 'Embed another website.', mgmt: '', code: '',
       limit: 'The target site\'s framing headers decide whether it shows. Power Fx is in preview.', tags: [],
@@ -510,6 +514,14 @@
       studio: 'Search component with AI summary.', mgmt: 'Site settings for scope and tables.', code: 'searchindex Liquid tag.',
       limit: 'Needs generative AI search and Dataverse search switched on. The index can take hours to days. One search results page per site.', tags: [],
       spa: 'api', spaNote: 'Search summary API, documented in Microsoft\'s plugin.', src: L + 'getting-started/add-search' },
+    { id: 'webrole', group: 'Secure data', name: 'Web role',
+      studio: 'Pick the roles on each table permission and page permission in the Security workspace. Authenticated Users and Anonymous Users exist on every site.', mgmt: '<b>Create roles and assign them to contacts here.</b> With the enhanced data model: contact, General tab, section Web Roles.', code: '',
+      limit: 'Access adds up: a contact gets everything all its roles allow. Authenticated Users applies to everyone who signs in, so give it only what everyone may see. One default role each for signed-in and anonymous visitors.', tags: [],
+      spa: 'same', spaNote: 'Same security model. Read the roles from the user object to shape the UI, table permissions protect the data.', src: L + 'security/create-web-roles' },
+    { id: 'pageperm', group: 'Secure data', name: 'Page permission',
+      studio: 'Page settings, tab Permissions: anyone can see the page, or only the roles you choose. Child pages inherit or get their own roles.', mgmt: 'A Web Page Access Control Rule with Right Restrict read. <b>Grant change rules live here only.</b>', code: '',
+      limit: 'Restrict read covers the page and its child pages. Keep one active rule per page, two cause a conflict error. A grant change rule on the home page overrides restrict read for its roles. The data on the page still needs a table permission.', tags: [],
+      spa: 'build', spaNote: 'The pages workspace isn\'t supported. Check the web roles in code and render the page conditionally.', src: L + 'security/page-security' },
     { id: 'tableperm', group: 'Secure data', name: 'Table permission',
       studio: 'Security workspace or the Permissions button on a list: table, access type, privileges, web roles. Child permissions for related tables.', mgmt: '<b>The Parent access type lives here only.</b> In design studio you add child permissions instead.', code: 'Enforced server-side for lists, forms, Liquid, the Web API and server logic.',
       limit: 'Without a table permission, lists and forms show no data. Each table needs its own permission. Global access gives the role every record: avoid it for business data.', tags: [],
@@ -542,6 +554,9 @@
     { id: 'myrecords', title: 'Users see and edit their own records', blocks: ['list', 'form'],
       works: 'A list with view and edit actions that opens a form in edit mode.',
       wall: 'Table permissions with contact scope decide what each user sees. Without them the list stays empty.' },
+    { id: 'roles', title: 'Each customer role gets its own menu', blocks: ['webrole', 'pageperm', 'nav'],
+      works: 'A web role on the contact and one page permission per page. The menu follows by itself.',
+      wall: 'The data behind the page. Lists still need a table permission, and the direct link has to be tested with every role, starting with the weakest.' },
     { id: 'calendar', title: 'Show dates as a calendar', blocks: ['list'],
       works: 'A list on a table with date columns.',
       wall: 'The calendar view itself. It\'s configured in the management app, not in design studio.' },
