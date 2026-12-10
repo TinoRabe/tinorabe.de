@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Power Pages Web API Fehlercodes, erklärt</title>
+<meta name="description" content="Alle bekannten Fehlercodes der Power Pages Web API auf einer Seite, getestet mit 106 Aufrufen: was 90040122, 90040120 oder 9004010A bedeuten und was hilft.">
+<link rel="canonical" href="https://tinorabe.de/de/blog/power-pages-web-api-error-codes/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Tino Rabe">
+<meta name="theme-color" content="#ffffff">
+<meta name="geo.region" content="DE-SH">
+<meta name="geo.placename" content="Schönkirchen">
+<link rel="alternate" hreflang="de" href="https://tinorabe.de/de/blog/power-pages-web-api-error-codes/">
+<link rel="alternate" hreflang="en-GB" href="https://tinorabe.de/en/blog/power-pages-web-api-error-codes/">
+<link rel="alternate" hreflang="x-default" href="https://tinorabe.de/en/blog/power-pages-web-api-error-codes/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Tino Rabe">
+<meta property="og:title" content="Power Pages Web API Fehlercodes, erklärt">
+<meta property="og:description" content="Alle bekannten Fehlercodes der Power Pages Web API auf einer Seite, getestet mit 106 Aufrufen: was 90040122, 90040120 oder 9004010A bedeuten und was hilft.">
+<meta property="og:url" content="https://tinorabe.de/de/blog/power-pages-web-api-error-codes/">
+<meta property="og:image" content="https://tinorabe.de/assets/img/og/artikel/de-power-pages-web-api-error-codes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Power Pages Web API Fehlercodes, erklärt">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta property="article:author" content="https://www.linkedin.com/in/tinorabe/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power Pages Web API Fehlercodes, erklärt">
+<meta name="twitter:description" content="Alle bekannten Fehlercodes der Power Pages Web API auf einer Seite, getestet mit 106 Aufrufen: was 90040122, 90040120 oder 9004010A bedeuten und was hilft.">
+<meta name="twitter:image" content="https://tinorabe.de/assets/img/og/artikel/de-power-pages-web-api-error-codes.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tinorabe.de/#website",
+      "url": "https://tinorabe.de/",
+      "name": "Tino Rabe",
+      "description": "Dynamics 365 CRM & Power Platform Berater, Power Pages Spezialist",
+      "publisher": { "@id": "https://tinorabe.de/#person" },
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://tinorabe.de/#organization",
+      "name": "Tino Rabe · Amingi",
+      "alternateName": "Tino Rabe, Dynamics 365 CRM & Power Platform Berater",
+      "url": "https://tinorabe.de/",
+      "image": "https://tinorabe.de/assets/img/tino-rabe.webp",
+      "logo": "https://tinorabe.de/logo-512.png",
+      "description": "Freiberufliche Beratung und Umsetzung für Dynamics 365 Sales, Customer Service und Field Service, Power Platform und Power Pages. Kundenportale, Partnerportale, Security-Audits und Betrieb.",
+      "email": "tino@amingi.net",
+      "telephone": "+49 157 55 999 046",
+      "priceRange": "€€",
+      "address": { "@type": "PostalAddress", "streetAddress": "Söhren 41", "postalCode": "24232", "addressLocality": "Schönkirchen", "addressCountry": "DE" },
+      "founder": { "@id": "https://tinorabe.de/#person" },
+      "areaServed": [
+        { "@type": "Country", "name": "Deutschland" },
+        { "@type": "Country", "name": "Österreich" },
+        { "@type": "Country", "name": "Schweiz" }
+      ],
+      "knowsLanguage": ["de", "en"],
+      "sameAs": ["https://www.linkedin.com/in/tinorabe/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tinorabe.de/#person",
+      "name": "Tino Rabe",
+      "url": "https://tinorabe.de/",
+      "image": "https://tinorabe.de/assets/img/tino-rabe.webp",
+      "jobTitle": "Dynamics 365 CRM & Power Platform Berater, Power Pages Spezialist",
+      "email": "mailto:tino@amingi.net",
+      "worksFor": { "@id": "https://tinorabe.de/#organization" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Schönkirchen", "addressCountry": "DE" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Fachhochschule Kiel" },
+      "award": "Microsoft Most Valuable Professional (MVP) für Power Pages, 2024 bis 2026",
+      "knowsAbout": ["Dynamics 365 Sales", "Dynamics 365 Customer Service", "Dynamics 365 Field Service", "Microsoft Power Platform", "Dataverse", "Microsoft Power Pages", "Power Automate", "Modellgesteuerte Apps", "Kundenportale", "Partnerportale", "Microsoft Entra External ID"],
+      "knowsLanguage": ["de", "en"],
+      "sameAs": ["https://www.linkedin.com/in/tinorabe/"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tinorabe.de/de/blog/power-pages-web-api-error-codes/#webpage",
+      "url": "https://tinorabe.de/de/blog/power-pages-web-api-error-codes/",
+      "name": "Power Pages Web API Fehlercodes, erklärt",
+      "description": "Alle bekannten Fehlercodes der Power Pages Web API auf einer Seite, getestet mit 106 Aufrufen: was 90040122, 90040120 oder 9004010A bedeuten und was hilft.",
+      "isPartOf": { "@id": "https://tinorabe.de/#website" },
+      "about": { "@id": "https://tinorabe.de/#person" },
+      "primaryImageOfPage": "https://tinorabe.de/assets/img/og/artikel/de-power-pages-web-api-error-codes.png",
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tinorabe.de/de/blog/power-pages-web-api-error-codes/#article",
+      "headline": "Power Pages Web API Fehlercodes, erklärt",
+      "description": "Alle bekannten Fehlercodes der Power Pages Web API auf einer Seite, getestet mit 106 Aufrufen: was 90040122, 90040120 oder 9004010A bedeuten und was hilft.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": { "@id": "https://tinorabe.de/#person" },
+      "publisher": { "@id": "https://tinorabe.de/#person" },
+      "mainEntityOfPage": { "@id": "https://tinorabe.de/de/blog/power-pages-web-api-error-codes/#webpage" },
+      "image": "https://tinorabe.de/assets/img/og/artikel/de-power-pages-web-api-error-codes.png",
+      "inLanguage": "de-DE",
+      "keywords": "Power Pages Web API Fehler, 90040122, 90040120, 9004010A, 90040101, is not enabled for Web Api, Power Pages 403, Web API Fehlercodes, 9004010D, 90040107, Power Pages Fehlersuche",
+      "articleSection": "Entwicklung"
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=0314eb3e">
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/content.css?v=2ef36a9a">
+<link rel="stylesheet" href="/assets/css/tw-content.css?v=16d4059f">
+</head>
+<body><a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="top">
+  <div class="wrap"><div class="g12">
+    <a class="wm" href="/" aria-label="Tino Rabe, Startseite">Tino Rabe<i></i></a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        
+        
+        <li><a href="/leistungen/dynamics-365-crm/">Umsetzung</a></li>
+        
+        <li><a href="/leistungen/security-audit/">Security-Audit</a></li>
+        
+        <li><a href="/leistungen/care/">Care</a></li>
+        
+        <li><a href="/referenzen/">Referenzen</a></li>
+        
+        <li><a href="/artikel/" aria-current="page">Artikel</a></li>
+        
+        <li><a href="/ueber-mich/">Über mich</a></li>
+        
+        <li><a href="/kontakt/">Kontakt</a></li>
+        
+        <li class="sprache"><a href="/en/blog/power-pages-web-api-error-codes/" hreflang="en" lang="en" title="English version">English</a></li>
+      </ul>
+    </nav>
+  </div></div>
+</header>
+<main id="inhalt">
+<article class="art">
+  <header class="wrap art-kopf"><div class="g12">
+    <p class="art-meta">
+      <a href="/artikel/">Artikel</a><span>Entwicklung</span>
+      <time datetime="2026-12-10">10. Dezember 2026</time><span>12 Min. Lesezeit</span><a href="/en/blog/power-pages-web-api-error-codes/" hreflang="en" lang="en">English version</a>
+    </p>
+    <h1 class="art-h1">Power Pages Web API Fehlercodes, erklärt</h1>
+    <p class="art-lead">Alle bekannten Fehlercodes der Power Pages Web API auf einer Seite, getestet mit 106 Aufrufen: was 90040122, 90040120 oder 9004010A bedeuten und was hilft.</p>
+  </div></header>
+
+  <div class="wrap"><div class="g12 art-raster">
+    <aside class="art-toc" aria-label="Inhalt">
+      <p class="art-toc-l">Inhalt</p>
+      <ol id="toc"></ol>
+    </aside>
+    <div class="art-body tw" id="artikel">
+      
+<div class="prose prose-lg max-w-none mb-8">
+  <p class="text-xl text-gray-700 leading-relaxed">Ihr Aufruf an <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/</code> kommt mit einem 403 und einem achtstelligen Hex-Code zurück. Microsoft dokumentiert zwölf dieser Codes. Als ich die Web API systematisch getestet habe, tauchten drei Codes auf, die nicht in der Liste stehen, und mehrere dokumentierte verhielten sich anders als beschrieben.</p>
+</div>
+  <p class="text-gray-700 leading-relaxed mb-6">Das ist die Referenz, die ich selbst gern gehabt hätte: alle bekannten Codes auf einer Seite, mit HTTP-Status, wörtlicher Meldung, Ursache und Lösung, und mit einer klaren Kennzeichnung, was ich selbst getestet habe. Alle Ergebnisse stammen aus 106 Aufrufen gegen eine Testsite am 12. November 2026, angemeldet als Kontakt, auf der Tabelle <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">contact</code>, mit einer Tabellenberechtigung, die ich zwischen verschiedenen Konfigurationen umgeschaltet habe. Am 10. Dezember 2026, nach Release 9.8.10, habe ich 22 Aufrufe wiederholt, darunter jeden undokumentierten Code und jeden Status, der von der Doku abweicht. Jeder Aufruf, der einen Test aus dem November wiederholte, lieferte denselben Status, denselben Code und dieselbe Meldung.</p>
+<section class="mb-16">
+  <h2 id="so-ist-eine-fehlerantwort-der-web-api-aufgebaut" class="text-3xl font-bold mb-6 text-gray-900">So ist eine Fehlerantwort der Web API aufgebaut</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Jeder fehlgeschlagene Aufruf lieferte einen JSON-Body mit einem <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">error</code>-Objekt:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>{ "error": { "code": "90040120", "message": "You don't have permission to read the contact table." } }</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">Das Beispiel von Microsoft zeigt zusätzlich <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">cdscode</code> und ein <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">innererror</code>-Objekt und nennt <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">error.code</code> "frequently empty". In meinen Tests:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li><strong><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">error.code</code> war in jeder einzelnen Fehlerantwort gefüllt.</strong> Lesen Sie ihn zuerst. Er ist genauer als der HTTP-Status: Hinter 403 allein steckten sieben verschiedene Codes.</li>
+    <li><strong><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">innererror</code> kam nie vor.</strong> Er wird über die Websiteeinstellung <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/error/innererror</code> gesteuert, Standard <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">False</code>. Meine Testsite hatte diese Einstellung nicht, den Fall <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">True</code> konnte ich daher nicht testen.</li>
+    <li><strong><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">cdscode</code> kam nur bei einem Teil der <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010D</code>-Antworten vor</strong>, einmal als leerer String.</li>
+  </ul>
+  <p class="text-gray-700 leading-relaxed mb-6">Die Codes sind hexadezimal: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010A</code> folgt auf <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040109</code>, nicht auf <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040100</code>.</p>
+</section>
+<section class="mb-16">
+  <h2 id="alle-bekannten-codes-mit-ursache-und-l-sung" class="text-3xl font-bold mb-6 text-gray-900">Alle bekannten Codes mit Ursache und Lösung</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Unten stehen alle zwölf Codes aus der Fehlertabelle von Microsoft plus die drei undokumentierten Codes aus meinen Tests, sortiert nach Code. Jeder Code trägt eine Kennzeichnung, wie belastbar der Eintrag ist:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li><strong>getestet</strong>: Ich habe ihn selbst ausgelöst. Status und Meldung sind das, was die API geliefert hat.</li>
+    <li><strong>nur Doku</strong>: steht in der Tabelle von Microsoft, ich konnte ihn aber nicht auslösen. Name, Meldung und Status stammen aus der Doku, die Ursache ist aus dem Fehlernamen abgeleitet. Verstehen Sie diese Einträge als Hinweis, nicht als Messung.</li>
+    <li><strong>undokumentiert</strong>: steht nicht in der Tabelle von Microsoft, in meinen Tests ausgelöst und bestätigt.</li>
+  </ul>
+  <p class="text-gray-700 leading-relaxed mb-6">Übersicht, ein Klick auf den Code führt zu Meldung, Ursache und Lösung:</p>
+  <div class="overflow-x-auto mb-8">
+    <table class="w-full border-collapse bg-white rounded-xl overflow-hidden">
+      <thead>
+        <tr>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Code</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">HTTP</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Bedeutung</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Quelle</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><a href="#code-900400FF" class="underline font-mono text-sm font-semibold">900400FF</a></td>
+          <td class="p-4">nicht angegeben</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">POST</code> ohne jede Spalte</td>
+          <td class="p-4">nur Doku</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><a href="#code-90040100" class="underline font-mono text-sm font-semibold">90040100</a></td>
+          <td class="p-4">400 (Doku)</td>
+          <td class="p-4">Spalte existiert nicht</td>
+          <td class="p-4">nur Doku</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><a href="#code-90040101" class="underline font-mono text-sm font-semibold">90040101</a></td>
+          <td class="p-4">403</td>
+          <td class="p-4">Spalte fehlt in <code class="bg-gray-100 px-1 rounded font-mono text-xs">Webapi/&lt;table&gt;/fields</code></td>
+          <td class="p-4">getestet</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><a href="#code-90040102" class="underline font-mono text-sm font-semibold">90040102</a></td>
+          <td class="p-4">403</td>
+          <td class="p-4">Recht Write fehlt</td>
+          <td class="p-4">getestet</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><a href="#code-90040103" class="underline font-mono text-sm font-semibold">90040103</a></td>
+          <td class="p-4">403</td>
+          <td class="p-4">Recht Create fehlt</td>
+          <td class="p-4">getestet</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><a href="#code-90040104" class="underline font-mono text-sm font-semibold">90040104</a></td>
+          <td class="p-4">403</td>
+          <td class="p-4">Recht Delete fehlt</td>
+          <td class="p-4">getestet</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><a href="#code-90040105" class="underline font-mono text-sm font-semibold">90040105</a></td>
+          <td class="p-4">403 (Doku)</td>
+          <td class="p-4">Recht Append fehlt</td>
+          <td class="p-4">nur Doku</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><a href="#code-90040106" class="underline font-mono text-sm font-semibold">90040106</a></td>
+          <td class="p-4">403</td>
+          <td class="p-4">Append oder Append To fehlt</td>
+          <td class="p-4">getestet</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><a href="#code-90040107" class="underline font-mono text-sm font-semibold">90040107</a></td>
+          <td class="p-4">401</td>
+          <td class="p-4">Anti-Forgery-Token falsch oder fehlt</td>
+          <td class="p-4">getestet</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><a href="#code-90040109" class="underline font-mono text-sm font-semibold">90040109</a></td>
+          <td class="p-4">401 (Doku)</td>
+          <td class="p-4">Sitzungs-Cookie fehlt</td>
+          <td class="p-4">nur Doku</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><a href="#code-9004010A" class="underline font-mono text-sm font-semibold">9004010A</a></td>
+          <td class="p-4">400</td>
+          <td class="p-4">Spalte, Schreibweise oder Entity Set falsch</td>
+          <td class="p-4">undokumentiert</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><a href="#code-9004010C" class="underline font-mono text-sm font-semibold">9004010C</a></td>
+          <td class="p-4">404</td>
+          <td class="p-4">Tabelle nicht für die Web API freigegeben</td>
+          <td class="p-4">getestet</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><a href="#code-9004010D" class="underline font-mono text-sm font-semibold">9004010D</a></td>
+          <td class="p-4">400, 404, 405, 412</td>
+          <td class="p-4">Dataverse hat die Operation abgelehnt</td>
+          <td class="p-4">getestet</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><a href="#code-90040120" class="underline font-mono text-sm font-semibold">90040120</a></td>
+          <td class="p-4">403</td>
+          <td class="p-4">Recht Read fehlt</td>
+          <td class="p-4">undokumentiert</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><a href="#code-90040122" class="underline font-mono text-sm font-semibold">90040122</a></td>
+          <td class="p-4">403</td>
+          <td class="p-4">Wildcard <code class="bg-gray-100 px-1 rounded font-mono text-xs">*</code> in <code class="bg-gray-100 px-1 rounded font-mono text-xs">Webapi/&lt;table&gt;/fields</code></td>
+          <td class="p-4">undokumentiert</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-gray-700 leading-relaxed mb-6">Details zu jedem Code:</p>
+  <div class="mb-8">
+    <div id="code-900400FF" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">900400FF</span> <span class="text-base font-normal text-gray-600">&middot; HTTP nicht angegeben</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#f3f4f6;color:#374151;">nur Doku, nicht nachgestellt</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">No attributes for Create Table action. (<code class="bg-gray-100 px-1 rounded font-mono text-xs">NoAttributesForTableCreate</code>)</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Ein <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">POST</code> ganz ohne Spalte. In meinen Tests hat ein leerer Body stattdessen einen leeren Datensatz angelegt (204).</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Payload vor dem Aufruf prüfen, mindestens eine Spalte mitschicken.</p>
+    </div>
+    <div id="code-90040100" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040100</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 400 laut Doku</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#f3f4f6;color:#374151;">nur Doku, nicht nachgestellt</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">Attribute {0} cannot be found for table {1}. (<code class="bg-gray-100 px-1 rounded font-mono text-xs">InvalidAttribute</code>)</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Eine Spalte, die es nicht gibt. In meinen Tests kam stattdessen <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040101</code> (Schreiben) oder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010A</code> (Lesen).</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Logischen Namen der Spalte prüfen.</p>
+    </div>
+    <div id="code-90040101" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040101</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 403</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#dbeafe;color:#1e40af;">getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">Attribute {column} in table contact is not enabled for Web Api.</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Eine Spalte, die in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/contact/fields</code> fehlt, egal wo sie vorkommt: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$filter</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$orderby</code>, Body von <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">POST</code> oder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">PATCH</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">PUT</code> auf eine einzelne Spalte. Auch ein unbekannter Spaltenname in einem Schreib-Body.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Genau diesen Namen in die Feldliste aufnehmen. Siehe die Regeln zur Feldliste weiter unten.</p>
+    </div>
+    <div id="code-90040102" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040102</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 403</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#dbeafe;color:#1e40af;">getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">You don't have permission to update contact table.</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">PATCH</code> ohne Write.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Write in der Tabellenberechtigung ergänzen.</p>
+    </div>
+    <div id="code-90040103" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040103</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 403</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#dbeafe;color:#1e40af;">getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">You don't have permission to create records for contact table.</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">POST</code> ohne Create.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Create ergänzen.</p>
+    </div>
+    <div id="code-90040104" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040104</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 403</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#dbeafe;color:#1e40af;">getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">You don't have permission to delete contact table.</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">DELETE</code> ohne Delete.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Delete ergänzen.</p>
+    </div>
+    <div id="code-90040105" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040105</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 403 laut Doku</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#f3f4f6;color:#374151;">nur Doku, nicht nachgestellt</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">You don't have permission to associate or disassociate table {0} with {1}. (<code class="bg-gray-100 px-1 rounded font-mono text-xs">TablePermissionAppendIsMissngDuringAssociationChange</code>)</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Append fehlt auf der Tabelle, in die Sie schreiben. In meinen Tests kam in diesem Fall <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040106</code>.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Append auf der Tabelle vergeben, in die Sie schreiben.</p>
+    </div>
+    <div id="code-90040106" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040106</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 403</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#dbeafe;color:#1e40af;">getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">You don't have permission to associate or disassociate table contact to contact</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">@odata.bind</code> auf eine Nachschlagespalte, wenn Append oder Append To fehlt.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Append auf der Tabelle vergeben, in die Sie schreiben, und Append To auf der Tabelle, auf die Sie verweisen, dann erneut testen.</p>
+    </div>
+    <div id="code-90040107" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040107</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 401</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#dbeafe;color:#1e40af;">getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">Request validation failed : …</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Ein falscher <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">__RequestVerificationToken</code>, aber auch ein fehlender. Zwei verschiedene Meldungen, ein Code.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Bei jedem Schreibaufruf einen gültigen Token mitschicken (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">shell.getTokenDeferred()</code> oder der <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">safeAjax</code>-Wrapper aus der Doku).</p>
+    </div>
+    <div id="code-90040109" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040109</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 401 laut Doku</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#f3f4f6;color:#374151;">nur Doku, nicht nachgestellt</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">An Invalid session token was passed into the throwing method. (<code class="bg-gray-100 px-1 rounded font-mono text-xs">MissingPortalSessionCookie</code>)</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Ein Aufruf ohne das Sitzungs-Cookie des Portals. Auf meiner privaten Testsite kam ein solcher Aufruf gar nicht bei der API an (der Browser meldete einen Netzwerkfehler).</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Aus der Portalseite selbst aufrufen, damit das Sitzungs-Cookie mitgeht; nach abgelaufener Sitzung neu anmelden.</p>
+    </div>
+    <div id="code-9004010A" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">9004010A</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 400</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#fef3c7;color:#92400e;">undokumentiert, getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">An unexpected error occurred while processing the request</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Eine Spalte in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code>, die es nicht gibt oder die falsch geschrieben ist (auch Groß- und Kleinschreibung), eine Nachschlagespalte über ihren logischen Namen ausgewählt oder ein falsches Entity Set in der URL.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Schreibweise prüfen, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">_&lt;lookup&gt;_value</code> verwenden, in der URL den Namen des Entity Sets (Plural) verwenden.</p>
+    </div>
+    <div id="code-9004010C" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">9004010C</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 404</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#dbeafe;color:#1e40af;">getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">Resource not found for the segment account.</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Eine Tabelle, die nicht für die Web API freigegeben ist. Die Meldung nennt den logischen Namen.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/&lt;table&gt;/enabled</code> auf <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">true</code> setzen und eine Feldliste anlegen.</p>
+    </div>
+    <div id="code-9004010D" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">9004010D</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 400, 404, 405, 412</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#dbeafe;color:#1e40af;">getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">Common Data Service error occurred.</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Dataverse hat die Operation abgelehnt. Der Status verrät den Grund, siehe unten.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> HTTP-Status und <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">cdscode</code> lesen.</p>
+    </div>
+    <div id="code-90040120" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040120</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 403</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#fef3c7;color:#92400e;">undokumentiert, getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">You don't have permission to read the contact table.</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> Jeder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">GET</code>, wenn keine Tabellenberechtigung der Webrollen des Benutzers Read vergibt.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Read ergänzen, mit passendem Bereich und passender Webrolle.</p>
+    </div>
+    <div id="code-90040122" class="border-t border-gray-200 py-6" style="scroll-margin-top: 6rem;">
+      <h3 class="text-xl font-bold text-gray-900 mb-2"><span class="font-mono">90040122</span> <span class="text-base font-normal text-gray-600">&middot; HTTP 403</span> <span class="text-xs font-semibold px-2 py-1 rounded align-middle" style="background:#fef3c7;color:#92400e;">undokumentiert, getestet</span></h3>
+      <p class="text-gray-800 mb-3 font-mono text-sm bg-gray-50 p-3 rounded">You are unauthorized to process this request.</p>
+      <p class="text-gray-700 leading-relaxed mb-2"><strong>Ursache:</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/contact/fields</code> steht auf genau <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">*</code>.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Lösung:</strong> Wildcard durch eine explizite Spaltenliste ersetzen.</p>
+    </div>
+  </div>
+  <p class="text-gray-700 leading-relaxed mb-6">Alle getesteten Meldungen stehen hier für die Tabelle <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">contact</code>. In Ihrem Aufruf stehen dort Tabellenname, Spaltenname und Entity Set Ihrer Anfrage. Suchen Sie deshalb nach dem Code, nicht nach dem ganzen Satz.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Die Nummerierung hat Lücken: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040108</code> und <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010B</code> stehen weder in der Doku noch in meinen Ergebnissen. Fehler ohne Code kommen als reiner HTTP-Status: 413 (Anfrage zu groß), 500 bei unbehandelten Fehlern ("An unexpected error occurred while processing the request."), 501 und 503, alles laut Doku. Keiner davon trat in meinen Tests auf.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Was <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010D</code> je nach Status bedeutete:</p>
+  <div class="overflow-x-auto mb-8">
+    <table class="w-full border-collapse bg-white rounded-xl overflow-hidden">
+      <thead>
+        <tr>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Status</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Auslöser</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;"><code class="bg-gray-100 px-1 rounded font-mono text-xs">cdscode</code></th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        <tr class="border-b border-gray-200">
+          <td class="p-4">400</td>
+          <td class="p-4">Text länger, als die Spalte erlaubt</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">0x80044331</code></td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4">404</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">GET</code>, <code class="bg-gray-100 px-1 rounded font-mono text-xs">PATCH</code>, <code class="bg-gray-100 px-1 rounded font-mono text-xs">DELETE</code> oder <code class="bg-gray-100 px-1 rounded font-mono text-xs">@odata.bind</code> auf eine Datensatz-ID, die es nicht gibt, auch wenn dem Benutzer das Recht für die Operation fehlt</td>
+          <td class="p-4">fehlt</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4">405</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">PATCH</code> oder <code class="bg-gray-100 px-1 rounded font-mono text-xs">DELETE</code> auf die Sammlung statt auf einen Datensatz</td>
+          <td class="p-4">leerer String</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4">412</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">POST</code> mit einem Primärschlüssel, den es schon gibt</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">0x80040237</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pp-box pp-box--note p-6 mb-8">
+<p class="text-gray-800"><strong>Prüfen Sie den Code, nicht die Meldung.</strong> Die Live-Meldungen weichen von den dokumentierten ab: "contact table" statt "entity", "create records for" statt "create". Manche verwenden einen typografischen Apostroph (’), <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040120</code> einen geraden ('). Code, der Meldungstexte vergleicht, bricht unbemerkt. Der Code selbst war stabil.</p>
+</div>
+</section>
+<section class="mb-16">
+  <h2 id="wo-die-live-api-von-der-doku-abweicht" class="text-3xl font-bold mb-6 text-gray-900">Wo die Live-API von der Doku abweicht</h2>
+  <ol class="space-y-3 text-gray-700 mb-6 list-decimal pl-5">
+    <li><strong><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">POST</code> mit leerem Body hat einen Datensatz angelegt.</strong> Die Doku nennt dafür <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">900400FF NoAttributesForTableCreate</code>. Mit Create-Recht bekam ich 204 und einen leeren Kontakt. Wenn Ihr Formular einen leeren Payload schicken kann, prüfen Sie ihn vor dem Aufruf.</li>
+    <li><strong>Kein <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040100 InvalidAttribute</code>.</strong> Eine unbekannte Spalte in einem Schreib-Body lieferte 403 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040101</code>: Die Feldliste wird vor der Existenz der Spalte geprüft. Eine unbekannte Spalte in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code> lieferte 400 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010A</code>.</li>
+    <li><strong>404 heißt "Tabelle nicht freigegeben", nicht "Ressource gibt es nicht".</strong> Eine URL mit falschem Entity Set (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/contact</code> statt <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/contacts</code> oder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/Contacts</code>) lieferte 400 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010A</code>. Nur eine echte Tabelle ohne <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/&lt;table&gt;/enabled</code> lieferte 404 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010C</code>.</li>
+    <li><strong>Fehlender und falscher Token haben denselben Code.</strong> Die Doku führt <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">MissingPortalRequestVerificationToken</code> unter 401 ohne Code. Beide Fälle lieferten 401 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040107</code>, nur die Meldung unterscheidet sich:
+      <ul class="space-y-2 mt-2 list-disc pl-5">
+        <li>Kein Header: "Request validation failed : The required anti-forgery form field "__RequestVerificationToken" is not present."</li>
+        <li>Falscher Wert: "Request validation failed : The anti-forgery token could not be decrypted. If this application is hosted by a Web Farm or cluster, ensure that all machines are running the same version of ASP.NET Web Pages and that the &lt;machineKey&gt; configuration specifies explicit encryption and validation keys. AutoGenerate cannot be used in a cluster."</li>
+      </ul>
+      <p class="mt-2">Die zweite Meldung schickt Sie auf die Suche nach einem Problem in der Serverkonfiguration. In Power Pages heißt sie nur: Der Token in Ihrem Header ist nicht der, den das Portal für diese Sitzung ausgegeben hat.</p></li>
+    <li><strong>405 kommt mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010D</code>.</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">PATCH</code> oder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">DELETE</code> auf eine Sammlung lieferte 405 mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010D</code> und leerem <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">cdscode</code>, aber nur, wenn der Benutzer das Recht hatte. Ohne Recht griff zuerst die Rechteprüfung: 403 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040102</code> oder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040104</code>.</li>
+    <li><strong><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040105</code> kam nie.</strong> Mit fehlendem Append und vorhandenem Append To lieferte die Verknüpfung Kontakt zu Kontakt trotzdem <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040106</code>. Verlassen Sie sich nicht auf den Namen, um zu erkennen, welches der beiden Rechte fehlt.</li>
+    <li><strong>Die Prüfungen laufen in fester Reihenfolge.</strong> Das Leserecht wurde vor der Wildcard geprüft: Mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">*</code> und ohne Read kam <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040120</code>, nicht <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040122</code>. Rechteprüfungen kamen vor der Methodenprüfung (405). Und die Prüfung des Datensatzes kam vor der Rechteprüfung: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">PATCH</code> oder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">DELETE</code> auf eine ID, die es nicht gibt, lieferte 404 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010D</code>, auch ohne Write oder Delete. Eine falsche GUID kann also ein fehlendes Recht verdecken. Korrigieren Sie zuerst die ID und rechnen Sie danach mit einem 403.</li>
+  </ol>
+  <p class="text-gray-700 leading-relaxed mb-6">Gar nicht beobachtet: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">900400FF</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040100</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040105</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040109</code> und 413. Sie stehen oben in der Liste, gekennzeichnet mit "nur Doku". Ein Body von 3 MB scheiterte zuerst an der Spaltenlänge (400 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010D</code>).</p>
+</section>
+<section class="mb-16">
+  <h2 id="die-undokumentierten-codes-im-detail" class="text-3xl font-bold mb-6 text-gray-900">Die undokumentierten Codes im Detail</h2>
+  <h3 id="detail-90040122" class="text-2xl font-bold mb-4 mt-8 text-gray-900">90040122: die Wildcard</h3>
+  <p class="text-gray-700 leading-relaxed mb-6">"You are unauthorized to process this request." kam nur, wenn <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/contact/fields</code> genau <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">*</code> war, mit oder ohne <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code>. Dieselben Aufrufe lieferten 200, sobald eine explizite Liste gesetzt war. Das passt zur Abkündigung der Wildcard: Seit dem 14. September 2026 schlagen Anfragen an Tabellen mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">*</code> auf jeder Site fehl. Der Troubleshooting-Artikel von Microsoft beschreibt den Fehler, nennt aber keinen Fehlercode. Dass <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040122</code> der Code dafür ist, habe ich beobachtet, Microsoft sagt das nicht.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Zwei verwandte Fälle lieferten <strong>nicht</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040122</code>:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li>Eine gemischte Liste wie <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">contactid,firstname,*</code> lieferte 200. Der Eintrag <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">*</code> wurde ignoriert, nur die benannten Spalten kamen zurück.</li>
+    <li>Eine leere Liste lieferte <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040101</code> mit der Meldung "Attribute All Columns in table contact is not enabled for Web Api.", wenn der Aufruf kein <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code> hatte.</li>
+  </ul>
+  <p class="text-gray-700 leading-relaxed mb-6">Lösung: Suchen Sie in Ihren Websiteeinstellungen nach <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/</code>-Einträgen mit dem Wert <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">*</code> und ersetzen Sie sie durch die Spalten, die Ihre Site tatsächlich verwendet. Der <a href="/de/blog/wildcard-web-api-fix/" class="underline">Beitrag zur Wildcard</a> zeigt das Schritt für Schritt.</p>
+  <h3 id="detail-90040120" class="text-2xl font-bold mb-4 mt-8 text-gray-900">90040120: kein Leserecht</h3>
+  <p class="text-gray-700 leading-relaxed mb-6">Jeder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">GET</code> (Sammlung, einzelner Datensatz, mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$filter</code>) lieferte "You don't have permission to read the contact table.", wenn keine Berechtigung der Webrollen des Benutzers Read vergab. Das ist der Fall, den die Doku unter 403 als <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">AccessDenied</code> ohne Code führt. Schreibzugriffe ohne Recht liefern eigene Codes (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040102</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040103</code>). In einem früheren Lauf sah ich den Code auch für einen Besucher, der nicht als Kontakt angemeldet war. Meine Annahme, nicht gesondert getestet: Die anonyme Rolle hatte kein Leserecht auf die Tabelle.</p>
+  <h3 id="detail-9004010A" class="text-2xl font-bold mb-4 mt-8 text-gray-900">9004010A: der allgemeine 400</h3>
+  <p class="text-gray-700 leading-relaxed mb-6">"An unexpected error occurred while processing the request" klingt nach einem Serverfehler, war in meinen Tests aber jedes Mal ein Fehler auf Client-Seite: eine Spalte in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code>, die es nicht gibt, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">FirstName</code> statt <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">firstname</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select=parentcustomerid</code> statt <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">_parentcustomerid_value</code> oder ein falsches Entity Set in der URL. Prüfen Sie Schreibweise und Groß- und Kleinschreibung, bevor Sie ein Support-Ticket aufmachen.</p>
+</section>
+<section class="mb-16">
+  <h2 id="regeln-der-feldliste-die-keine-fehlermeldung-verr-t" class="text-3xl font-bold mb-6 text-gray-900">Regeln der Feldliste, die keine Fehlermeldung verrät</h2>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li><strong>Nachschlagespalten brauchen den Namen <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">_&lt;column&gt;_value</code></strong> in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/&lt;table&gt;/fields</code>, damit sie lesbar sind. <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">parentcustomerid</code> allein reichte nicht.</li>
+    <li><strong>Ein Aufruf ohne <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code> liest alle gelisteten Spalten.</strong> Ist eine davon eine Nachschlagespalte, die nur mit ihrem logischen Namen in der Liste steht, scheitert der ganze Aufruf mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040101</code> für <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">_parentcustomerid_value</code>. Verwenden Sie <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code>.</li>
+    <li><strong>Wer eine Nachschlagespalte per <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">@odata.bind</code> setzt, braucht die Navigationseigenschaft</strong> (hier <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">parentcustomerid_contact</code>) in der Feldliste, sonst scheitert der Aufruf mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040101</code>.</li>
+    <li><strong>Groß- und Kleinschreibung zählt in der Liste.</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">LastName</code> in der Liste erlaubte <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">lastname</code> nicht. Leerzeichen um die Einträge wurden toleriert.</li>
+  </ul>
+</section>
+<section class="mb-16">
+  <h2 id="vorgehen-bei-der-fehlersuche" class="text-3xl font-bold mb-6 text-gray-900">Vorgehen bei der Fehlersuche</h2>
+  <ol class="space-y-3 text-gray-700 mb-6 list-decimal pl-5">
+    <li><strong>Öffnen Sie den Network-Tab, wählen Sie den fehlgeschlagenen Aufruf und lesen Sie <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">error.code</code>.</strong> Suchen Sie ihn in der Liste oben (jeder Code hat einen eigenen Anker, zum Beispiel <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">#code-90040122</code>).</li>
+    <li><strong>400 mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010A</code>:</strong> jeden Spaltennamen in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$select</code> und das Entity Set in der URL Zeichen für Zeichen prüfen.</li>
+    <li><strong>403 mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040101</code>:</strong> den genauen Namen aus der Meldung in die Feldliste aufnehmen. Die Abfrage nicht ändern.</li>
+    <li><strong>403 mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040102</code> bis <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040106</code> oder <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040120</code>:</strong> das Recht in der Tabellenberechtigung prüfen, ihren Bereich und ob der Benutzer die Webrolle wirklich hat.</li>
+    <li><strong>404 mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010C</code>:</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/&lt;table&gt;/enabled</code> fehlt oder steht auf <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">false</code>.</li>
+    <li><strong>401 mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040107</code>:</strong> Der Schreibaufruf hat keinen gültigen Anti-Forgery-Token.</li>
+    <li><strong><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">9004010D</code>:</strong> HTTP-Status und <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">cdscode</code> zusammen lesen. 404 heißt, den Datensatz gibt es nicht, 412 ein doppelter Schlüssel, 400 ein Wert, den Dataverse abgelehnt hat, 405 ein Aufruf auf eine Sammlung.</li>
+    <li><strong>Testen Sie als Benutzer, nicht als Admin.</strong> Jeder Rechte-Code hängt an den Webrollen des angemeldeten Kontakts.</li>
+    <li><strong>Tabellenberechtigung geändert und nichts passiert? Leeren Sie den richtigen Cache.</strong> Nach einer Änderung an <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/&lt;table&gt;/fields</code> reichte "Clear config" auf <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_services/about</code>. Nachdem ich Read in einer Tabellenberechtigung abgeschaltet hatte, lieferte die API nach "Clear config" weiter 200; erst "Clear cache" brachte den 403 <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040120</code>. Beobachtet in einem Nachtest am 10. Dezember 2026. Wenn eine Rechteänderung scheinbar nicht wirkt, leeren Sie beide, bevor Sie eine andere Ursache suchen.</li>
+  </ol>
+  <p class="text-gray-700 leading-relaxed mb-6">Diese Ergebnisse stammen von einer Site, einer Tabelle und einem Zeitpunkt. Microsoft kann Codes und Meldungen mit jedem Release ändern. Wenn Sie einen Code sehen, der hier fehlt, freue ich mich über einen Hinweis.</p>
+</section>
+<section class="mb-16">
+  <h2 class="text-3xl font-bold mb-8 text-gray-900">Verwandte Artikel</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <a href="/de/blog/wildcard-web-api-fix/" class="block bg-gray-50 hover:bg-gray-100 p-6 rounded-xl transition-all">
+      <span class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2 block">Web API</span>
+      <h3 class="text-xl font-bold mb-3 text-gray-900">Wildcard im Web API: Seit dem 14. September gesperrt. So fixen Sie es</h3>
+      <p class="text-gray-600 mb-4">Der Hintergrund zu <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040122</code>.</p>
+      <span class="font-semibold">Artikel lesen &rarr;</span>
+    </a>
+    <a href="/de/blog/power-pages-9810-web-api-linked-table-checks/" class="block bg-gray-50 hover:bg-gray-100 p-6 rounded-xl transition-all">
+      <span class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2 block">Web API</span>
+      <h3 class="text-xl font-bold mb-3 text-gray-900">Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz</h3>
+      <p class="text-gray-600 mb-4"><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">90040120</code> und <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$expand</code>, und was das letzte Update geändert hat.</p>
+      <span class="font-semibold">Artikel lesen &rarr;</span>
+    </a>
+    <a href="/de/downloads/cheat-sheets/power-pages-web-api/" class="block bg-gray-50 hover:bg-gray-100 p-6 rounded-xl transition-all">
+      <span class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2 block">Web API</span>
+      <h3 class="text-xl font-bold mb-3 text-gray-900">Power Pages Web API Cheat Sheet: CRUD &amp; OData Referenz</h3>
+      <p class="text-gray-600 mb-4">CRUD- und OData-Syntax auf einer Seite.</p>
+      <span class="font-semibold">Artikel lesen &rarr;</span>
+    </a>
+  </div>
+</section>
+<section class="mb-16">
+  <h2 class="text-2xl font-bold mb-6 text-gray-900">Quellen</h2>
+  <ul class="space-y-2 text-sm text-gray-600 list-disc pl-5">
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/de-de/power-pages/configure/web-api-http-requests-handle-errors" class="underline" target="_blank" rel="noopener">Compose HTTP requests and handle errors for the portals Web API</a>: dokumentierte Fehlercodes, Statuscodes und Aufbau der Antwort (geprüft am 10. Dezember 2026)</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/de-de/power-pages/configure/web-api-overview" class="underline" target="_blank" rel="noopener">Portals Web API overview</a>: Websiteeinstellungen einschließlich <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/error/innererror</code> und Abkündigung der Wildcard</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/troubleshoot/power-platform/power-pages/migrate-web-api-wildcard" class="underline" target="_blank" rel="noopener">Power Pages Web API requests fail after wildcard column configuration is deprecated</a>: Termine und Checkliste zur Fehlersuche</li>
+    <li>Eigene Tests auf einer Power-Pages-Testsite mit erweitertem Datenmodell, 12. November 2026: 106 Aufrufe als angemeldeter Kontakt gegen die Tabelle <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">contact</code>; Nachtest mit 22 Aufrufen am 10. Dezember 2026 nach Release 9.8.10, Ergebnisse unverändert</li>
+  </ul>
+</section>
+
+
+    </div>
+  </div></div>
+
+  <div class="wrap"><div class="g12">
+    <aside class="art-cta">
+      <p class="art-cta-t">Wann wurde Ihr Portal zuletzt unabhängig geprüft?</p>
+      <p>Das Security-Audit zeigt, was durch Ihr Portal nach außen geht: Tabellenberechtigungen, Web API, Authentifizierung, Konfiguration. Sie erhalten einen Befundbericht mit Schweregraden und konkreten Maßnahmen. Festpreis ab 4.900 € netto.</p>
+      <p class="btns"><a class="btn" href="/leistungen/security-audit/">Zum Security-Audit</a><a class="txtlink" href="/kontakt/">Projekt anfragen</a></p>
+    </aside>
+    <footer class="art-autor">
+      <img src="/assets/img/tino-rabe-640.jpg" width="96" height="96" alt="" loading="lazy">
+      <p><b>Tino Rabe</b>Dynamics 365 CRM &amp; Power Platform Berater · Power Pages Spezialist<span>Ehemaliger Microsoft MVP für Power Pages</span></p>
+      <p class="art-ki">Dieser Beitrag ist mit KI-Unterstützung geschrieben. Idee, Konzept und Erfahrung stammen aus meiner Projektpraxis, jede fachliche Aussage ist von mir geprüft, vieles davon im Portal nachgestellt.</p>
+    </footer>
+  </div></div>
+</article>
+<script src="/assets/js/toc.js?v=a5959938" defer></script>
+
+</main>
+<footer class="site">
+  <div class="wrap"><div class="g12">
+    <div class="f1"><a class="wm" href="/">Tino Rabe<i></i></a></div>
+    <div class="f2">
+      <p>Dynamics 365 CRM &amp; Power Platform Berater · Power Pages Spezialist</p>
+      <p>Wöchentlich auf Englisch: Power Pages Weekly und der Newsletter „Power Pages Pro“ auf <a href="https://www.linkedin.com/in/tinorabe/" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div class="f3">
+      <p><a href="mailto:tino@amingi.net">tino@amingi.net</a><br><a class="footer-tel" href="tel:+4915755999046">+49 157 55 999 046</a><br><a href="https://www.linkedin.com/in/tinorabe/" rel="noopener">LinkedIn</a></p>
+      <p><a href="/impressum/">Impressum (Amingi, Inhaber Tino Rabe)</a><br><a href="/datenschutz/">Datenschutz</a><br><a href="#" data-cookie-settings>Cookie-Einstellungen</a></p>
+    </div>
+  </div></div>
+</footer>
+
+<div id="cookie-consent" class="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
+  <div class="wrap">
+    <p>Darf ich mit Microsoft Clarity auswerten, wie Besucher diese Seite nutzen? Clarity wird nur geladen, wenn Sie zustimmen. Ihre Wahl können Sie jederzeit unten auf der Seite unter „Cookie-Einstellungen“ ändern. <a href="/datenschutz/#clarity">Mehr in der Datenschutzerklärung</a>.</p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" id="cookie-consent-decline">Ablehnen</button>
+      <button type="button" class="consent-btn accept" id="cookie-consent-accept">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'trcookieconsent';
+    var LIVE = /(^|\.)tinorabe\.de$/.test(location.hostname);
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    function loadClarity() {
+      if (!LIVE || window.clarity) return;
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zgn6w74y83");
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    }
+    function dropCookies() {
+      ['_clck', '_clsk'].forEach(function (n) {
+        document.cookie = n + '=; Max-Age=0; path=/';
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+      });
+    }
+    function banner(show) { var el = document.getElementById('cookie-consent'); if (el) el.hidden = !show; }
+    function accept() { set('granted'); banner(false); loadClarity(); }
+    function decline() {
+      var was = get() === 'granted';
+      set('denied'); banner(false);
+      if (was) {
+        // Widerruf: Clarity löscht seine Cookies und beendet die Erfassung; danach neu laden, damit das Skript nicht mehr läuft
+        if (typeof window.clarity === 'function') window.clarity('consent', false);
+        dropCookies();
+        setTimeout(function () { location.reload(); }, 300);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var s = get();
+      if (s === 'granted') loadClarity(); else if (s !== 'denied') banner(true);
+      var a = document.getElementById('cookie-consent-accept');
+      var d = document.getElementById('cookie-consent-decline');
+      if (a) a.addEventListener('click', accept);
+      if (d) d.addEventListener('click', decline);
+      document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); banner(true); });
+      });
+    });
+  })();
+</script>
+
+<script src="/assets/js/anim.js?v=c846a427" defer></script>
+</body>
+</html>

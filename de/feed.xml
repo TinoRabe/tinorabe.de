@@ -28,6 +28,15 @@
       <category>Sicherheit</category>
     </item>
     <item>
+      <title><![CDATA[Power Pages Web API Fehlercodes, erklärt]]></title>
+      <link>https://tinorabe.de/de/blog/power-pages-web-api-error-codes/</link>
+      <guid isPermaLink="true">https://tinorabe.de/de/blog/power-pages-web-api-error-codes/</guid>
+      <description><![CDATA[Alle bekannten Fehlercodes der Power Pages Web API auf einer Seite, getestet mit 106 Aufrufen: was 90040122, 90040120 oder 9004010A bedeuten und was hilft.]]></description>
+      <pubDate>10. Dezember 2026</pubDate>
+      <dc:creator>Tino Rabe</dc:creator>
+      <category>Entwicklung</category>
+    </item>
+    <item>
       <title><![CDATA[Interne Tools auf Dynamics 365: erst den Lizenzkontext prüfen, dann bauen]]></title>
       <link>https://tinorabe.de/de/blog/d365-power-pages-internal-users/</link>
       <guid isPermaLink="true">https://tinorabe.de/de/blog/d365-power-pages-internal-users/</guid>
