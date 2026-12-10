@@ -19,6 +19,15 @@
       <link>https://tinorabe.de/en/blog/</link>
     </image>
     <item>
+      <title><![CDATA[Power Pages 9.8.10 now checks linked tables per record. What changed on your site?]]></title>
+      <link>https://tinorabe.de/en/blog/power-pages-9810-web-api-linked-table-checks/</link>
+      <guid isPermaLink="true">https://tinorabe.de/en/blog/power-pages-9810-web-api-linked-table-checks/</guid>
+      <description><![CDATA[Power Pages 9.8.10 adds record-level checks to linked-table queries in the portal Web API. Before-and-after tests on 9.8.9 and 9.8.10, and a checklist.]]></description>
+      <pubDate>10 December 2026</pubDate>
+      <dc:creator>Tino Rabe</dc:creator>
+      <category>Security</category>
+    </item>
+    <item>
       <title><![CDATA[32 MB Passes, 4 MB Fails: What the Power Pages Server Logic Memory Limit Actually Does]]></title>
       <link>https://tinorabe.de/en/blog/power-pages-server-logic-memory-limit/</link>
       <guid isPermaLink="true">https://tinorabe.de/en/blog/power-pages-server-logic-memory-limit/</guid>
