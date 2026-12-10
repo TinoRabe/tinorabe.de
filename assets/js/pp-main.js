@@ -186,6 +186,18 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
 
+  // Deep links (z. B. /#code-90040122): nach dem Laden an die richtige Stelle springen
+  if (location.hash.length > 1) {
+    window.addEventListener('load', () => {
+      let el = null;
+      try { el = document.querySelector(decodeURIComponent(location.hash)); } catch (err) { el = null; }
+      if (el) {
+        const navHeight = document.querySelector('nav')?.offsetHeight || 0;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navHeight });
+      }
+    });
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const targetId = this.getAttribute('href');
@@ -201,7 +213,8 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
 
         const navHeight = document.querySelector('nav')?.offsetHeight || 0;
-        const targetPosition = targetElement.offsetTop - navHeight;
+        const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - navHeight;
+        history.replaceState(null, '', targetId);
 
         window.scrollTo({
           top: targetPosition,
