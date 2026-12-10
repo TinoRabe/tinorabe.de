@@ -28,6 +28,15 @@
       <category>Security</category>
     </item>
     <item>
+      <title><![CDATA[In Power Pages, your flow URL is a password]]></title>
+      <link>https://tinorabe.de/en/blog/power-pages-flow-url-is-a-password/</link>
+      <guid isPermaLink="true">https://tinorabe.de/en/blog/power-pages-flow-url-is-a-password/</guid>
+      <description><![CDATA[A flow URL in your page source lets anyone run the flow. Tested: what an attacker can do, how to rotate the key, and how the native Power Pages way behaves.]]></description>
+      <pubDate>10 December 2026</pubDate>
+      <dc:creator>Tino Rabe</dc:creator>
+      <category>Security</category>
+    </item>
+    <item>
       <title><![CDATA[Power Pages Web API error codes, explained]]></title>
       <link>https://tinorabe.de/en/blog/power-pages-web-api-error-codes/</link>
       <guid isPermaLink="true">https://tinorabe.de/en/blog/power-pages-web-api-error-codes/</guid>

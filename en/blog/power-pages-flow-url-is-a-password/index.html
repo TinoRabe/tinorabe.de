@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>In Power Pages, your flow URL is a password</title>
+<meta name="description" content="A flow URL in your page source lets anyone run the flow. Tested: what an attacker can do, how to rotate the key, and how the native Power Pages way behaves.">
+<link rel="canonical" href="https://tinorabe.de/en/blog/power-pages-flow-url-is-a-password/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Tino Rabe">
+<meta name="theme-color" content="#ffffff">
+<meta name="geo.region" content="DE-SH">
+<meta name="geo.placename" content="Schönkirchen">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Tino Rabe">
+<meta property="og:title" content="In Power Pages, your flow URL is a password">
+<meta property="og:description" content="A flow URL in your page source lets anyone run the flow. Tested: what an attacker can do, how to rotate the key, and how the native Power Pages way behaves.">
+<meta property="og:url" content="https://tinorabe.de/en/blog/power-pages-flow-url-is-a-password/">
+<meta property="og:image" content="https://tinorabe.de/assets/img/og/artikel/en-power-pages-flow-url-is-a-password.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="In Power Pages, your flow URL is a password">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta property="article:author" content="https://www.linkedin.com/in/tinorabe/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="In Power Pages, your flow URL is a password">
+<meta name="twitter:description" content="A flow URL in your page source lets anyone run the flow. Tested: what an attacker can do, how to rotate the key, and how the native Power Pages way behaves.">
+<meta name="twitter:image" content="https://tinorabe.de/assets/img/og/artikel/en-power-pages-flow-url-is-a-password.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tinorabe.de/#website",
+      "url": "https://tinorabe.de/",
+      "name": "Tino Rabe",
+      "description": "Dynamics 365 CRM & Power Platform Berater, Power Pages Spezialist",
+      "publisher": { "@id": "https://tinorabe.de/#person" },
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://tinorabe.de/#organization",
+      "name": "Tino Rabe · Amingi",
+      "alternateName": "Tino Rabe, Dynamics 365 CRM & Power Platform Berater",
+      "url": "https://tinorabe.de/",
+      "image": "https://tinorabe.de/assets/img/tino-rabe.webp",
+      "logo": "https://tinorabe.de/logo-512.png",
+      "description": "Freelance consulting and delivery for Dynamics 365 Sales, Customer Service and Field Service, Power Platform and Power Pages. Customer portals, partner portals, security audits and operations.",
+      "email": "tino@amingi.net",
+      "telephone": "+49 157 55 999 046",
+      "priceRange": "€€",
+      "address": { "@type": "PostalAddress", "streetAddress": "Söhren 41", "postalCode": "24232", "addressLocality": "Schönkirchen", "addressCountry": "DE" },
+      "founder": { "@id": "https://tinorabe.de/#person" },
+      "areaServed": [
+        { "@type": "Country", "name": "Deutschland" },
+        { "@type": "Country", "name": "Österreich" },
+        { "@type": "Country", "name": "Schweiz" }
+      ],
+      "knowsLanguage": ["de", "en"],
+      "sameAs": ["https://www.linkedin.com/in/tinorabe/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tinorabe.de/#person",
+      "name": "Tino Rabe",
+      "url": "https://tinorabe.de/",
+      "image": "https://tinorabe.de/assets/img/tino-rabe.webp",
+      "jobTitle": "Dynamics 365 CRM & Power Platform consultant, Power Pages specialist",
+      "email": "mailto:tino@amingi.net",
+      "worksFor": { "@id": "https://tinorabe.de/#organization" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Schönkirchen", "addressCountry": "DE" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Fachhochschule Kiel" },
+      "award": "Microsoft Most Valuable Professional (MVP) for Power Pages, 2024 to 2026",
+      "knowsAbout": ["Dynamics 365 Sales", "Dynamics 365 Customer Service", "Dynamics 365 Field Service", "Microsoft Power Platform", "Dataverse", "Microsoft Power Pages", "Power Automate", "Model-driven apps", "Customer portals", "Partner portals", "Microsoft Entra External ID"],
+      "knowsLanguage": ["de", "en"],
+      "sameAs": ["https://www.linkedin.com/in/tinorabe/"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tinorabe.de/en/blog/power-pages-flow-url-is-a-password/#webpage",
+      "url": "https://tinorabe.de/en/blog/power-pages-flow-url-is-a-password/",
+      "name": "In Power Pages, your flow URL is a password",
+      "description": "A flow URL in your page source lets anyone run the flow. Tested: what an attacker can do, how to rotate the key, and how the native Power Pages way behaves.",
+      "isPartOf": { "@id": "https://tinorabe.de/#website" },
+      "about": { "@id": "https://tinorabe.de/#person" },
+      "primaryImageOfPage": "https://tinorabe.de/assets/img/og/artikel/en-power-pages-flow-url-is-a-password.png",
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tinorabe.de/en/blog/power-pages-flow-url-is-a-password/#article",
+      "headline": "In Power Pages, your flow URL is a password",
+      "description": "A flow URL in your page source lets anyone run the flow. Tested: what an attacker can do, how to rotate the key, and how the native Power Pages way behaves.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": { "@id": "https://tinorabe.de/#person" },
+      "publisher": { "@id": "https://tinorabe.de/#person" },
+      "mainEntityOfPage": { "@id": "https://tinorabe.de/en/blog/power-pages-flow-url-is-a-password/#webpage" },
+      "image": "https://tinorabe.de/assets/img/og/artikel/en-power-pages-flow-url-is-a-password.png",
+      "inLanguage": "en-GB",
+      "keywords": "Power Pages Power Automate, Power Pages cloud flow, When Power Pages calls a flow, HTTP trigger URL, sig parameter, SAS key Power Automate, regenerateAccessKey, Power Pages security, _api/cloudflow, Server.Connector.CloudFlow.TriggerAsync",
+      "articleSection": "Security"
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=0314eb3e">
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/content.css?v=2ef36a9a">
+<link rel="stylesheet" href="/assets/css/tw-content.css?v=b6c4d3b5">
+</head>
+<body><a class="skip" href="#inhalt">Skip to content</a>
+<header class="top">
+  <div class="wrap"><div class="g12">
+    <a class="wm" href="/en/" aria-label="Tino Rabe, home page">Tino Rabe<i></i></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        
+        
+        <li><a href="/en/services/dynamics-365-crm/">Delivery</a></li>
+        
+        <li><a href="/en/services/security-audit/">Security audit</a></li>
+        
+        <li><a href="/en/services/care/">Care</a></li>
+        
+        <li><a href="/en/references/">References</a></li>
+        
+        <li><a href="/en/blog/" aria-current="page">Articles</a></li>
+        
+        <li><a href="/en/about/">About</a></li>
+        
+        <li><a href="/en/contact/">Contact</a></li>
+        
+        <li class="sprache"><a href="/" hreflang="de" lang="de" title="Deutsche Fassung">Deutsch</a></li>
+      </ul>
+    </nav>
+  </div></div>
+</header>
+<main id="inhalt">
+<article class="art">
+  <header class="wrap art-kopf"><div class="g12">
+    <p class="art-meta">
+      <a href="/en/blog/">Articles</a><span>Security</span>
+      <time datetime="2026-12-10">10 December 2026</time><span>14 min read</span>
+    </p>
+    <h1 class="art-h1">In Power Pages, your flow URL is a password</h1>
+    <p class="art-lead">A flow URL in your page source lets anyone run the flow. Tested: what an attacker can do, how to rotate the key, and how the native Power Pages way behaves.</p>
+  </div></header>
+
+  <div class="wrap"><div class="g12 art-raster">
+    <aside class="art-toc" aria-label="Contents">
+      <p class="art-toc-l">Contents</p>
+      <ol id="toc"></ol>
+    </aside>
+    <div class="art-body tw" id="artikel">
+      
+<div class="prose prose-lg max-w-none mb-8">
+  <p class="text-xl text-gray-700 leading-relaxed">A form on your site needs to do something Dataverse can't do alone: check a voucher code, call an external system, send a tailored mail. A Power Automate flow is the obvious tool for that. The quickest wiring goes like this: an HTTP-triggered flow, its URL in a site setting, a web template that renders the URL into the page, and a few lines of JavaScript that POST to it.</p>
+</div>
+  <p class="text-gray-700 leading-relaxed mb-6">It works on the first try. That is the problem. Everyone who opens the page source now holds the key to that flow.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">I see this pattern in security audits of classic Power Pages sites, and it is easy to understand how it got there: on many sites it predates the native integration. So this post is not about blame. It shows, with measurements, what the pattern allows, why the obvious quick fixes don't work, how to rotate the key in today's Power Automate, and how the native integration behaves instead.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">All results come from a Power Pages test site with the enhanced data model (site version 9.8.10.19) and a Power Automate environment on the current URL format, tested on 10 December 2026. Test records carry a <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">blogtest-</code> prefix. Signatures and IDs in screenshots are masked.</p>
+<section class="mb-16">
+  <h2 id="the-pattern" class="text-3xl font-bold mb-6 text-gray-900">The pattern</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">A site setting holds the full trigger URL, including its signature:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>Name:  Integration/SignupFlowUrl
+Value: https://&lt;env&gt;.00.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/&lt;nr&gt;/workflows/&lt;id&gt;/triggers/manual/paths/invoke?api-version=1&amp;sp=%2Ftriggers%2Fmanual%2Frun&amp;sv=1.0&amp;sig=&lt;value&gt;</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">A web template renders it into the page:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>&lt;input type="hidden" id="flowUrl" value="{{ settings['Integration/SignupFlowUrl'] }}" /&gt;</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">And custom JavaScript on the form posts to it:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>const url = document.getElementById("flowUrl").value;
+fetch(url, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    itemId: selectedItemId,
+    contactId: window.currentContactId, // comes from the client
+    voucherCode: voucherInput.value
+  })
+});</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">The Liquid <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">settings</code> object loads any site setting by name and returns it as a string. Any value you store in a site setting is exactly one Liquid expression away from the HTML.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">I rebuilt this on the test site: the site setting, the hidden input on a form page, and an HTTP-triggered flow set to <strong>Who can trigger the flow: Anyone</strong>. The flow returns the <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">contactId</code> it received, so you can see who it believes it is acting for.</p>
+  <figure class="mb-8">
+    <img src="/assets/images/blog/power-pages-flow-url-is-a-password/page-source-sig.png" alt="Page source of the form page: the hidden input carries the complete trigger URL including the sig parameter (masked)." class="rounded-xl border border-gray-200 w-full" loading="lazy">
+    <figcaption class="text-sm text-gray-600 border-t border-gray-300 pt-2 mt-3">Page source of the form page: the hidden input carries the complete trigger URL including the sig parameter (masked).</figcaption>
+  </figure>
+</section>
+<section class="mb-16">
+  <h2 id="what-sig-actually-is" class="text-3xl font-bold mb-6 text-gray-900">What <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">sig</code> actually is</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">The <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">sig</code> value is the trigger's shared access signature. Microsoft's Logic Apps documentation describes the mechanism that Power Automate uses underneath: the signature is generated from a secret key per workflow, the trigger name and the operation, and it travels as a query parameter. The same page is direct about browsers:</p>
+  <blockquote class="border-l-4 border-blue-600 pl-6 py-2 my-8 text-xl text-gray-800">"For production and higher security systems, we strongly advise against calling your workflow directly from the browser"</blockquote>
+  <p class="text-gray-700 leading-relaxed mb-6">The first reason it gives: the shared access key appears in the URL.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Power Automate's HTTP trigger offers three modes under <strong>Who can trigger the flow?</strong>: <strong>Any user in my tenant</strong>, <strong>Specific users in my tenant</strong>, and <strong>Anyone</strong>. Microsoft calls <strong>Anyone</strong> the legacy setting with open access: anyone can trigger the workflow if they have the URL and the JSON schema. The two tenant modes need an Entra ID token with the right claims. External visitors of your site don't have one for your tenant. So a flow that a public site calls straight from the browser realistically ends up on <strong>Anyone</strong>.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">One note on the URL: since November 2025, trigger URLs no longer live on <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">logic.azure.com</code> but on <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">&lt;env&gt;.environment.api.powerplatform.com</code>, and since June 2026 they carry a scale unit segment (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/cu/&lt;nr&gt;/</code>). If you search your site for leaked URLs, search for both.</p>
+</section>
+<section class="mb-16">
+  <h2 id="what-anyone-with-the-url-can-do" class="text-3xl font-bold mb-6 text-gray-900">What anyone with the URL can do</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">I called the URL from a browser context with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">credentials: 'omit'</code>: no cookies, no token, no portal session.</p>
+  <div class="overflow-x-auto mb-8">
+    <table class="w-full border-collapse bg-white rounded-xl overflow-hidden">
+      <thead>
+        <tr>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Test</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Result</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        <tr class="border-b border-gray-200">
+          <td class="p-4">POST with the full URL</td>
+          <td class="p-4"><strong>200</strong>, the flow ran and answered</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">contactId</code> set to an invented GUID</td>
+          <td class="p-4">The flow answered <code class="bg-gray-100 px-1 rounded font-mono text-xs">actingForContact: 11111111-2222-3333-4444-555555555555</code>. It accepts any ID it receives</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4">10 voucher guesses in a row (<code class="bg-gray-100 px-1 rounded font-mono text-xs">GUESS-0000</code> to <code class="bg-gray-100 px-1 rounded font-mono text-xs">GUESS-0009</code>)</td>
+          <td class="p-4">10 × <strong>200</strong> in 4.7 seconds, no limit</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4">URL without <code class="bg-gray-100 px-1 rounded font-mono text-xs">sig</code></td>
+          <td class="p-4"><strong>401</strong> <code class="bg-gray-100 px-1 rounded font-mono text-xs">DirectApiAuthorizationRequired</code>: "The request must be authenticated only by Shared Access scheme."</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4">URL with a wrong <code class="bg-gray-100 px-1 rounded font-mono text-xs">sig</code></td>
+          <td class="p-4"><strong>401</strong> <code class="bg-gray-100 px-1 rounded font-mono text-xs">AuthorizationFailed</code>: "The authentication credentials are not valid."</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="mb-8">
+    <img src="/assets/images/blog/power-pages-flow-url-is-a-password/run-history-anonymous.png" alt="Run history of the HTTP-triggered flow: ten successful runs within the same minute, triggered without any portal session." class="rounded-xl border border-gray-200 w-full" loading="lazy">
+    <figcaption class="text-sm text-gray-600 border-t border-gray-300 pt-2 mt-3">Run history of the HTTP-triggered flow: ten successful runs within the same minute, triggered without any portal session.</figcaption>
+  </figure>
+  <p class="text-gray-700 leading-relaxed mb-6">In plain terms:</p>
+  <ol class="space-y-3 text-gray-700 mb-6 list-decimal pl-5">
+    <li><strong>The URL is a bearer secret for every visitor.</strong> View source, copy, done. The portal session plays no role.</li>
+    <li><strong>The flow can't tell who is calling.</strong> It checks the signature, nothing else. It doesn't know whether the caller ever saw your site.</li>
+    <li><strong>Identity comes from the client.</strong> Whatever <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">contactId</code> arrives is the contact the flow acts for.</li>
+    <li><strong>Nothing limits repetition.</strong> A voucher check behind this URL can be iterated. Power Pages offers rate-limit rules in its Web Application Firewall, but this request never touches your site's domain. It goes straight to Power Automate, so your site's WAF never sees it.</li>
+    <li><strong>There is no CSRF protection and no session binding.</strong> The Power Pages APIs (Web API, Server Logic, the cloud flow API) run on the application session and require a CSRF token. This call has neither.</li>
+  </ol>
+</section>
+<section class="mb-16">
+  <h2 id="two-quick-fixes-that-don-t-work" class="text-3xl font-bold mb-6 text-gray-900">Two quick fixes that don't work</h2>
+  <p class="text-gray-700 leading-relaxed mb-6"><strong>Switching the trigger to "Any user in my tenant" and back.</strong> Switching to the tenant mode does lock the URL: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">sig</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">sp</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">sv</code> disappear, only <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">api-version</code> remains, and the old URL gets <strong>401</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">DirectApiInvalidAuthorizationScheme</code> ("The request has SAS authentication scheme while it is disabled under your access control policy."). But when I switched back to <strong>Anyone</strong>, the old URL worked again immediately, with an identical signature. Changing the mode is not a rotation. The key survives.</p>
+  <p class="text-gray-700 leading-relaxed mb-6"><strong>Deleting the old URL from the site setting.</strong> The URL is still valid. Anyone who copied it, any proxy log and any browser extension that saw it still holds a working key. Removing it from the page stops new leaks; it does not close the old one. Treat every signature that was ever rendered into a page as compromised.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">A third point that comes up in audits: old callback URLs in description fields, comments or notes. They are secrets too, and they travel with every solution export. Microsoft documents that legacy <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">logic.azure.com</code> trigger URLs stopped working on 30 November 2025 for flows in the affected architecture. An old URL may therefore be dead, but "may" is not a security control. Check it or rotate it, then delete the text.</p>
+</section>
+<section class="mb-16">
+  <h2 id="rotating-the-key-in-december-2026" class="text-3xl font-bold mb-6 text-gray-900">Rotating the key in December 2026</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Microsoft documents the rotation as a browser DevTools procedure: take the flow's <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">runs</code> request from the flow details page, replace <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">runs</code> with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">regenerateAccessKey</code>, and POST it with the same Authorization header.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Step 6 of that procedure tells you to filter the network log for <strong>api.flow</strong> and pick the request that starts with <strong>runs?api-version=</strong>. On my environment that request doesn't exist anymore under that name. The details page now reads the run history from Dataverse (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">…crm.dynamics.com/api/data/v9.2/flowruns</code>). The request you need still exists, on the new host:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>https://&lt;env&gt;.00.environment.api.powerplatform.com/powerautomate/flows/&lt;flow-id&gt;/runs?api-version=1</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">So filter for <strong>runs</strong>, not for api.flow. From there the documented steps work:</p>
+  <ol class="space-y-3 text-gray-700 mb-6 list-decimal pl-5">
+    <li>Open the flow's <strong>Details</strong> page, open DevTools, <strong>Network</strong>, filter <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">runs</code>, reload.</li>
+    <li>Copy the Request URL of the <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">…/runs?api-version=1</code> request and replace <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">runs</code> with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">regenerateAccessKey</code>.</li>
+    <li>Copy the <strong>Authorization</strong> request header of the same request.</li>
+    <li>In the <strong>Console</strong>:</li>
+  </ol>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>fetch('https://&lt;env&gt;.00.environment.api.powerplatform.com/powerautomate/flows/&lt;flow-id&gt;/regenerateAccessKey?api-version=1', {
+  method: 'POST',
+  headers: {
+    'Content-type': 'application/json; charset=UTF-8',
+    'Authorization': '&lt;Authorization header from step 3&gt;'
+  }
+}).then(r =&gt; r.status)</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">The console shows the resolved status. Result on the test flow: <strong>200</strong>. The old URL then returned <strong>401</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">AuthorizationFailed</code>, the designer showed a new <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">sig</code> value, and the new URL worked. Every system that called the old URL now needs the new one, which is exactly the point.</p>
+</section>
+<section class="mb-16">
+  <h2 id="the-native-way-when-power-pages-calls-a-flow" class="text-3xl font-bold mb-6 text-gray-900">The native way: "When Power Pages calls a flow"</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Power Pages has its own cloud flow integration. You create the flow with the trigger <strong>When Power Pages calls a flow</strong>, add it to the site under <strong>Set up &gt; Integrations &gt; Cloud flows</strong>, and pick the web roles that may call it. Only solution-aware flows can be attached. The site calls the flow through its own API:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>POST /_api/cloudflow/v1.0/trigger/&lt;guid&gt;</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">There is no signature in that URL. Microsoft's documentation: authentication and authorization come from the application session, and every call must include a CSRF token.</p>
+  <figure class="mb-8">
+    <img src="/assets/images/blog/power-pages-flow-url-is-a-password/cloud-flows-roles.png" alt="Design studio, Cloud flows: the flow is attached to the site and limited to the web role Authenticated Users." class="rounded-xl border border-gray-200 w-full" loading="lazy">
+    <figcaption class="text-sm text-gray-600 border-t border-gray-300 pt-2 mt-3">Design studio, Cloud flows: the flow is attached to the site and limited to the web role Authenticated Users.</figcaption>
+  </figure>
+  <p class="text-gray-700 leading-relaxed mb-6">I rebuilt the same sign-up flow on this trigger (inputs <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">ItemId</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">VoucherCode</code>, return values to Power Pages) and let it return everything it received. The call that worked:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>shell.ajaxSafePost({
+  type: "POST",
+  url: "/_api/cloudflow/v1.0/trigger/&lt;flow-guid&gt;",
+  data: { eventData: JSON.stringify({ ItemId: selectedItemId, VoucherCode: voucherInput.value }) }
+})
+.done(function (response) { /* show result */ })
+.fail(function () { /* show a generic error */ });</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">What the flow received and how the endpoint answered:</p>
+  <div class="overflow-x-auto mb-8">
+    <table class="w-full border-collapse bg-white rounded-xl overflow-hidden">
+      <thead>
+        <tr>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Test</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Result</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        <tr class="border-b border-gray-200">
+          <td class="p-4">Call as signed-in contact with the flow's web role</td>
+          <td class="p-4"><strong>200</strong>, return values in the body</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4">What arrives in the flow</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">siteId</code>, <code class="bg-gray-100 px-1 rounded font-mono text-xs">siteUrl</code>, <code class="bg-gray-100 px-1 rounded font-mono text-xs">userId</code> plus your inputs. <code class="bg-gray-100 px-1 rounded font-mono text-xs">userId</code> is the <strong>contact ID</strong> of the signed-in user (checked against Dataverse)</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">userId</code>, <code class="bg-gray-100 px-1 rounded font-mono text-xs">UserId</code> and <code class="bg-gray-100 px-1 rounded font-mono text-xs">siteId</code> with a foreign GUID added to <code class="bg-gray-100 px-1 rounded font-mono text-xs">eventData</code></td>
+          <td class="p-4"><strong>Ignored.</strong> The server sets the real values</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4">Call by a user without the flow's web role</td>
+          <td class="p-4"><strong>403</strong> <code class="bg-gray-100 px-1 rounded font-mono text-xs">{"ErrorCode":"00000003","Message":"MissingPermissions"}</code></td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4">No CSRF token, an invalid token, or a valid token without the <code class="bg-gray-100 px-1 rounded font-mono text-xs">X-Requested-With: XMLHttpRequest</code> header</td>
+          <td class="p-4"><strong>500</strong>, a generic HTML error page. No 403, no JSON</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-gray-700 leading-relaxed mb-6">The identity question is the one that matters: the flow gets the contact from the session, not from the request, and a forged ID in the body doesn't change it. That alone removes points 1, 2, 3 and 5 from the list above.</p>
+  <h3 class="text-2xl font-bold mb-4 mt-8 text-gray-900">The <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">eventData</code> trap</h3>
+  <p class="text-gray-700 leading-relaxed mb-6">Microsoft's REST example for this endpoint posts the parameters flat: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">{"Location":"Seattle"}</code>. The JavaScript sample wraps them in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">eventData</code> as a JSON string. I tried every variant, all with a valid CSRF token:</p>
+  <div class="overflow-x-auto mb-8">
+    <table class="w-full border-collapse bg-white rounded-xl overflow-hidden">
+      <thead>
+        <tr>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Body</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Status</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">What the flow received</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">{"eventData": "{\"ItemId\":\"…\",…}"}</code> (JSON string)</td>
+          <td class="p-4">200</td>
+          <td class="p-4">the inputs</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">eventData=&lt;JSON string&gt;</code> as form data (what <code class="bg-gray-100 px-1 rounded font-mono text-xs">ajaxSafePost</code> sends)</td>
+          <td class="p-4">200</td>
+          <td class="p-4">the inputs</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">{"ItemId":"…","VoucherCode":"…"}</code> (flat, as in the REST example)</td>
+          <td class="p-4"><strong>200</strong></td>
+          <td class="p-4"><strong><code class="bg-gray-100 px-1 rounded font-mono text-xs">"{}"</code>, nothing</strong></td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">{"eventData": {"ItemId":"…"}}</code> (object instead of string)</td>
+          <td class="p-4"><strong>200</strong></td>
+          <td class="p-4"><strong><code class="bg-gray-100 px-1 rounded font-mono text-xs">"{}"</code>, nothing</strong></td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">ItemId=…&amp;VoucherCode=…</code> (flat form fields)</td>
+          <td class="p-4"><strong>200</strong></td>
+          <td class="p-4"><strong><code class="bg-gray-100 px-1 rounded font-mono text-xs">"{}"</code>, nothing</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-gray-700 leading-relaxed mb-6">A wrong body shape fails silently: the endpoint says 200, the flow runs, and it has no data. Also, the trigger didn't enforce its required input: a call without <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">ItemId</code> ran through. Validate inside the flow, and wrap your inputs in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">eventData</code> as a string.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">One more detail: inputs arrive under internal keys (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">text</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">text_1</code>, …). The endpoint maps your names to them by the input's title, so the names in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">eventData</code> must match the titles you gave the inputs in the trigger.</p>
+  <h3 class="text-2xl font-bold mb-4 mt-8 text-gray-900">What native does not solve</h3>
+  <p class="text-gray-700 leading-relaxed mb-6">The web role picker includes <strong>Anonymous Users</strong>, and Microsoft's own weather example uses exactly that. If you grant a flow to anonymous users, the signature leak is gone and CSRF still applies, but there is no user to bind to, and limiting repetition is your job: a WAF rate-limit rule on the endpoint path plus validation in the flow. I could not test the anonymous case, because my test site is private. Native is necessary. It is not automatically sufficient.</p>
+</section>
+<section class="mb-16">
+  <h2 id="hide-the-flow-completely-server-logic" class="text-3xl font-bold mb-6 text-gray-900">Hide the flow completely: Server Logic</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">The native trigger removes the secret, but the browser still talks to a flow endpoint. Server Logic goes one step further: the call to the flow happens on the server, and the browser only ever sees <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/serverlogics/&lt;name&gt;</code>. No flow URL, no flow ID, no signature, no payload shape the client could tamper with. Microsoft describes this as the point of Server Logic: secrets and API keys stay on the server and are never exposed to the browser.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">That gives you two ways to call a flow from Server Logic.</p>
+  <p class="text-gray-700 leading-relaxed mb-6"><strong>Option 1: keep the existing HTTP flow, move its URL to the server.</strong> This is the fastest fix for a site that already runs on the pattern above. Rotate the key, store the new URL as a secret (Azure Key Vault, sourced through an environment variable and referenced by a site setting, as Microsoft recommends), and call it with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">HttpClient</code>:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>async function post() {
+    const input = JSON.parse(Server.Context.Body || "{}");
+    if (typeof input.itemId !== "string" || typeof input.voucherCode !== "string") {
+        return JSON.stringify({ success: false, error: "Invalid input" });
+    }
+    const flowUrl = Server.SiteSetting.Get("Integration/SignupFlowUrl"); // backed by Key Vault
+    const body = JSON.stringify({
+        itemId: input.itemId,
+        voucherCode: input.voucherCode,
+        contactId: Server.User ? Server.User.contactid : null // from the session, never from the client
+    });
+    const response = await Server.Connector.HttpClient.PostAsync(flowUrl, body, {}, "application/json");
+    return JSON.stringify({ success: response.IsSuccessStatusCode });
+}</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">This also works for anonymous visitors: assign the Server Logic to <strong>Anonymous Users</strong> and the public form can trigger the flow without the browser ever learning where the flow lives. The flow itself can stay on <strong>Anyone</strong>, because its URL no longer leaves the server. Two things remain your job: you still manage a SAS key (rotation, Key Vault), and the same site setting stays readable for every web template, so never render it with Liquid. I tested the native variant below; this <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">HttpClient</code> variant follows Microsoft's documented server objects but I did not run it against the HTTP flow.</p>
+  <p class="text-gray-700 leading-relaxed mb-6"><strong>Option 2: the native trigger via <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">TriggerAsync</code>.</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Server.Connector.CloudFlow.TriggerAsync</code> triggers a flow that is attached to the site with the Power Pages trigger. Microsoft documents it as the same pipeline as <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/cloudflow/v1.0/trigger/&lt;guid&gt;</code>, with the same authorization: the user must hold one of the flow's web roles. There is no key to manage at all.</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>async function post() {
+    if (!Server.User) {
+        return JSON.stringify({ success: false, error: "Sign-in required" });
+    }
+    const input = JSON.parse(Server.Context.Body || "{}");
+    if (typeof input.itemId !== "string" || typeof input.voucherCode !== "string") {
+        return JSON.stringify({ success: false, error: "Invalid input" });
+    }
+    const payload = JSON.stringify({ ItemId: input.itemId, VoucherCode: input.voucherCode });
+    const response = JSON.parse(await Server.Connector.CloudFlow.TriggerAsync("&lt;flow-guid&gt;", payload));
+    return JSON.stringify({ success: response.IsSuccessStatusCode });
+}</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">What I measured with this variant:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li><strong>The payload is flat here.</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">TriggerAsync</code> with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">{"ItemId":…,"VoucherCode":…}</code> delivered the inputs. No <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">eventData</code> wrapper, unlike the client endpoint.</li>
+    <li><strong>Identity is injected here too.</strong> I added a forged <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">userId</code> to the payload on purpose. The flow received the real contact ID.</li>
+    <li><strong>Invalid input never reached the flow.</strong> A call with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">itemId: 42</code> stopped at the type check.</li>
+    <li><strong>Read your own result, not the envelope.</strong> The response of <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/serverlogics/&lt;name&gt;</code> reported <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">success: true</code> even when my function returned <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">{ success: false, error: "Invalid input" }</code>. The outer flag says the function ran, not that it agreed.</li>
+  </ul>
+  <p class="text-gray-700 leading-relaxed mb-6">Either way, the Server Logic endpoint is now the public surface. It is protected by web roles, the session and a CSRF token, but if you open it to anonymous users, anyone can still call it repeatedly. Validate every input on the server, and put a WAF rate-limit rule on <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/serverlogics/</code>.</p>
+</section>
+<section class="mb-16">
+  <h2 id="clean-up-checklist" class="text-3xl font-bold mb-6 text-gray-900">Clean-up checklist</h2>
+  <ol class="space-y-3 text-gray-700 mb-6 list-decimal pl-5">
+    <li><strong>Rotate first.</strong> Every signature that was ever rendered into a page is compromised. Use the procedure above and confirm that the old URL returns 401.</li>
+    <li><strong>Don't count a mode switch as rotation.</strong> Switching to a tenant mode and back revives the old URL.</li>
+    <li><strong>Search the site</strong> for <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">sig=</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/workflows/</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">environment.api.powerplatform.com</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">logic.azure.com</code>: site settings (value and description), web templates, content snippets, page copy and web files.</li>
+    <li><strong>Old URLs in descriptions or notes:</strong> rotate, or confirm the flow is gone, then delete the text.</li>
+    <li><strong>Move the call off the client.</strong> Either Server Logic in front of the flow (existing HTTP flow with its URL in Key Vault, or the Power Pages trigger via <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">TriggerAsync</code>), or the Power Pages trigger called from the browser. Remove the hidden input, and never render the URL with Liquid again.</li>
+    <li><strong>Identity from the server, never from the client.</strong> No <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">contactId</code> in request bodies. On the native trigger, use <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">userId</code>.</li>
+    <li><strong>Send <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">eventData</code> as a JSON string</strong> from the browser, and validate inputs inside the flow. A wrong body shape returns 200 with no data.</li>
+    <li><strong>Grant the narrowest web role.</strong> If anonymous access is unavoidable, prefer Server Logic, validate on the server, and add a WAF rate-limit rule on the endpoint path.</li>
+    <li><strong>Retire the HTTP trigger</strong> once nothing calls it anymore.</li>
+    <li><strong>Prevent the pattern:</strong> a data policy (DLP) that blocks the HTTP request trigger stops makers from activating such flows at all. On my tenant, activating the HTTP flow failed with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">ApiPolicyApiGroupViolation</code> until the environment was excluded from that policy. Check that every exception is deliberate.</li>
+  </ol>
+</section>
+<section class="mb-16">
+  <h2 class="text-3xl font-bold mb-8 text-gray-900">Related articles</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <a href="/en/blog/power-pages-server-logic-hidden-constraints/" class="block bg-gray-50 hover:bg-gray-100 p-6 rounded-xl transition-all">
+      <span class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2 block">Power Pages</span>
+      <h3 class="text-xl font-bold mb-3 text-gray-900">Power Pages Server Logic: 4 hidden constraints that will break your code</h3>
+      <p class="text-gray-600 mb-4">What Server Logic can and can't do before you put it in front of a flow.</p>
+      <span class="font-semibold">Read article &rarr;</span>
+    </a>
+    <a href="/en/blog/power-pages-security-architecture/" class="block bg-gray-50 hover:bg-gray-100 p-6 rounded-xl transition-all">
+      <span class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2 block">Power Pages</span>
+      <h3 class="text-xl font-bold mb-3 text-gray-900">Power Pages security architecture: interactive guide</h3>
+      <p class="text-gray-600 mb-4">Where web roles, table permissions and the session fit together.</p>
+      <span class="font-semibold">Read article &rarr;</span>
+    </a>
+    <a href="/en/blog/power-pages-web-api-error-codes/" class="block bg-gray-50 hover:bg-gray-100 p-6 rounded-xl transition-all">
+      <span class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2 block">Power Pages</span>
+      <h3 class="text-xl font-bold mb-3 text-gray-900">Power Pages Web API error codes, explained</h3>
+      <p class="text-gray-600 mb-4">Every Web API error code, tested.</p>
+      <span class="font-semibold">Read article &rarr;</span>
+    </a>
+  </div>
+</section>
+<section class="mb-16">
+  <h2 class="text-2xl font-bold mb-6 text-gray-900">Sources</h2>
+  <ul class="space-y-2 text-sm text-gray-600 list-disc pl-5">
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/cloud-flow-integration" class="underline" target="_blank" rel="noopener">Configure Power Automate cloud flows in Power Pages</a>: trigger, web roles, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/cloudflow/v1.0/trigger/&lt;guid&gt;</code>, CSRF, parameters, ALM (checked 10 December 2026)</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/server-objects" class="underline" target="_blank" rel="noopener">Server objects</a>: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">CloudFlow.TriggerAsync</code> (automatic <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">siteId</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">siteUrl</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">userId</code>), <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">HttpClient.PostAsync</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">SiteSetting.Get</code> and the note on secrets in Key Vault</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/server-logic-overview" class="underline" target="_blank" rel="noopener">Server logic overview</a>: secrets stay on the server, web roles, CSRF</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/security/security-best-practices#secure-applications-and-custom-code" class="underline" target="_blank" rel="noopener">Apply security best practices to your Power Pages site</a>: keep SAS tokens and keys out of browser-delivered content</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-automate/oauth-authentication" class="underline" target="_blank" rel="noopener">Add OAuth authentication for HTTP request triggers</a>: the three trigger modes</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-automate/regenerate-sas-key" class="underline" target="_blank" rel="noopener">Regenerate the SAS key used in HTTP trigger flows</a>: documented rotation procedure</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/logic-apps/logic-apps-http-endpoint#frequently-asked-questions" class="underline" target="_blank" rel="noopener">Create workflows that you can call using HTTPS endpoints in Azure Logic Apps, FAQ</a>: how the signature is built, the browser warning</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/troubleshoot/power-platform/power-automate/flow-run-issues/triggers-troubleshoot" class="underline" target="_blank" rel="noopener">Troubleshoot Power Automate trigger problems</a>: URL migration away from <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">logic.azure.com</code> (30 November 2025) and the <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/cu/&lt;nr&gt;/</code> segment (June 2026)</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/liquid/liquid-objects#settings" class="underline" target="_blank" rel="noopener">Available Liquid objects, settings</a></li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/web-api-overview" class="underline" target="_blank" rel="noopener">Portals Web API overview</a>: session authentication and CSRF for Power Pages APIs</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/security/web-application-firewall-custom-rule-sets" class="underline" target="_blank" rel="noopener">Web Application Firewall custom rules for Power Pages</a>: rate-limit rules</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/power-automate-how-to" class="underline" target="_blank" rel="noopener">Integrate Power Automate cloud flow with a Power Pages site</a>: weather sample, flow granted to Anonymous Users</li>
+    <li>Own tests on a Power Pages test site (enhanced data model, site version 9.8.10.19), 10 December 2026: HTTP-triggered flow on Anyone, native Power Pages trigger, Server Logic with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">TriggerAsync</code></li>
+  </ul>
+</section>
+
+
+    </div>
+  </div></div>
+
+  <div class="wrap"><div class="g12">
+    <aside class="art-cta">
+      <p class="art-cta-t">When was your portal last reviewed independently?</p>
+      <p>The security audit shows what goes out through your portal: table permissions, Web API, authentication, configuration. You receive a findings report with severity ratings and concrete measures. Fixed price from EUR 4,900 net.</p>
+      <p class="btns"><a class="btn" href="/en/services/security-audit/">About the security audit</a><a class="txtlink" href="/en/contact/">Get in touch</a></p>
+    </aside>
+    <footer class="art-autor">
+      <img src="/assets/img/tino-rabe-640.jpg" width="96" height="96" alt="" loading="lazy">
+      <p><b>Tino Rabe</b>Dynamics 365 CRM &amp; Power Platform Consultant · Power Pages Specialist<span>Former Microsoft MVP for Power Pages</span></p>
+      <p class="art-ki">This post was written with AI assistance. The idea, the concept and the experience come from my project work, and every technical claim is verified by me, much of it reproduced in a live portal.</p>
+    </footer>
+  </div></div>
+</article>
+<script src="/assets/js/toc.js?v=a5959938" defer></script>
+
+</main>
+<footer class="site">
+  <div class="wrap"><div class="g12">
+    <div class="f1"><a class="wm" href="/en/">Tino Rabe<i></i></a></div>
+    <div class="f2">
+      <p>Dynamics 365 CRM &amp; Power Platform consultant · Power Pages specialist</p>
+      <p>Weekly in English: Power Pages Weekly and the newsletter “Power Pages Pro” on <a href="https://www.linkedin.com/in/tinorabe/" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div class="f3">
+      <p><a href="mailto:tino@amingi.net">tino@amingi.net</a><br><a class="footer-tel" href="tel:+4915755999046">+49 157 55 999 046</a><br><a href="https://www.linkedin.com/in/tinorabe/" rel="noopener">LinkedIn</a></p>
+      <p><a href="/impressum/" hreflang="de">Legal notice (Amingi, owner Tino Rabe), in German</a><br><a href="/datenschutz/" hreflang="de">Privacy policy, in German</a><br><a href="#" data-cookie-settings>Cookie settings</a></p>
+    </div>
+  </div></div>
+</footer>
+
+<div id="cookie-consent" class="consent" role="dialog" aria-live="polite" aria-label="Cookie settings" hidden>
+  <div class="wrap">
+    <p>May I use Microsoft Clarity to analyse how visitors use this site? Clarity is only loaded if you agree. You can change your choice at any time under “Cookie settings” at the bottom of the page. <a href="/datenschutz/#clarity" hreflang="de">More in the privacy policy (in German)</a>.</p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" id="cookie-consent-decline">Decline</button>
+      <button type="button" class="consent-btn accept" id="cookie-consent-accept">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'trcookieconsent';
+    var LIVE = /(^|\.)tinorabe\.de$/.test(location.hostname);
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    function loadClarity() {
+      if (!LIVE || window.clarity) return;
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zgn6w74y83");
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    }
+    function dropCookies() {
+      ['_clck', '_clsk'].forEach(function (n) {
+        document.cookie = n + '=; Max-Age=0; path=/';
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+      });
+    }
+    function banner(show) { var el = document.getElementById('cookie-consent'); if (el) el.hidden = !show; }
+    function accept() { set('granted'); banner(false); loadClarity(); }
+    function decline() {
+      var was = get() === 'granted';
+      set('denied'); banner(false);
+      if (was) {
+        // Widerruf: Clarity löscht seine Cookies und beendet die Erfassung; danach neu laden, damit das Skript nicht mehr läuft
+        if (typeof window.clarity === 'function') window.clarity('consent', false);
+        dropCookies();
+        setTimeout(function () { location.reload(); }, 300);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var s = get();
+      if (s === 'granted') loadClarity(); else if (s !== 'denied') banner(true);
+      var a = document.getElementById('cookie-consent-accept');
+      var d = document.getElementById('cookie-consent-decline');
+      if (a) a.addEventListener('click', accept);
+      if (d) d.addEventListener('click', decline);
+      document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); banner(true); });
+      });
+    });
+  })();
+</script>
+
+<script src="/assets/js/anim.js?v=c846a427" defer></script>
+</body>
+</html>
