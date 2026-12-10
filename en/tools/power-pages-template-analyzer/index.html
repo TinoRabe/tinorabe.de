@@ -194,7 +194,24 @@
       <div class="ppt-tablewrap">
         <table class="ppt-table" style="min-width:760px">
           <thead><tr><th scope="col">Template</th><th scope="col">Family</th><th scope="col">New site from template</th><th scope="col">Migrate existing SDM site</th><th scope="col">Sites per environment</th></tr></thead>
-          <tbody id="ppt-tbody"></tbody>
+          <tbody id="ppt-tbody">
+            <tr><td><b>Starter layout 1 to 5</b></td><td>Power Pages</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--in"></span> Supported</td><td>Up to 50</td></tr>
+            <tr><td><b>Blank page</b></td><td>Power Pages</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--in"></span> Supported</td><td>Up to 50</td></tr>
+            <tr><td><b>Application processing</b></td><td>Power Pages</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--in"></span> Supported</td><td>Up to 50</td></tr>
+            <tr><td><b>Program registration</b></td><td>Power Pages</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--in"></span> Supported</td><td>Up to 50</td></tr>
+            <tr><td><b>Schedule and manage meetings</b></td><td>Power Pages</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--in"></span> Supported</td><td>Up to 50</td></tr>
+            <tr><td><b>Frequently asked questions</b> <span class="ppt-tag ppt-tag--ghost">Preview</span></td><td>Power Pages</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--in"></span> Supported</td><td>Up to 50</td></tr>
+            <tr><td><b>Customer self-service</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--nd"></span> Learn contradicts itself</td><td>Up to 50</td></tr>
+            <tr><td><b>Partner</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--nd"></span> Learn contradicts itself</td><td>One</td></tr>
+            <tr><td><b>Employee self-service</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--nd"></span> Learn contradicts itself</td><td>Up to 50</td></tr>
+            <tr><td><b>Community</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--in"></span> Enhanced data model</td><td><span class="ppt-mark ppt-mark--nd"></span> Learn contradicts itself</td><td>Up to 50</td></tr>
+            <tr><td><b>Customer Portal</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--out"></span> Standard data model</td><td><span class="ppt-mark ppt-mark--out"></span> Not supported</td><td>Not documented</td></tr>
+            <tr><td><b>Field Service customer</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--out"></span> Standard data model</td><td><span class="ppt-mark ppt-mark--out"></span> Not supported</td><td>One</td></tr>
+            <tr><td><b>Modern community</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--out"></span> Standard data model</td><td><span class="ppt-mark ppt-mark--out"></span> Not supported</td><td>One</td></tr>
+            <tr><td><b>Order returns</b> <span class="ppt-tag ppt-tag--ghost">Preview</span></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--out"></span> Standard data model</td><td><span class="ppt-mark ppt-mark--out"></span> Not supported</td><td>One</td></tr>
+            <tr><td><b>Supply Chain Management customer site</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--nd"></span> Not documented</td><td><span class="ppt-mark ppt-mark--out"></span> Not supported</td><td>One</td></tr>
+            <tr><td><b>Event portal</b></td><td>Dynamics 365</td><td><span class="ppt-mark ppt-mark--nd"></span> Not documented</td><td><span class="ppt-mark ppt-mark--out"></span> Not supported</td><td>Not documented</td></tr>
+          </tbody>
         </table>
       </div>
       <p class="ppt-note"><strong>Migration:</strong> the migration utility only supports sites whose original template is listed as supported. Microsoft's guidance: if your template isn't listed, don't run the utility on that site. For the four Dynamics 365 templates, the enhanced data model page still says existing sites can't be migrated yet, while the migration overview lists them as supported.</p>
@@ -223,6 +240,29 @@
     </div>
   </section>
 
+  <section class="ppt-section">
+    <div class="ppt-wrap">
+      <div class="ppt-kicker">Using the X-Ray</div>
+      <h2>Three questions to answer before you pick a template</h2>
+      <p class="ppt-lead">A Power Pages template is more than a starting design. It decides the data model, what your environment needs and how many sites you can run. Answer these three questions with the facts above before the first sprint starts.</p>
+      <div class="ppt-grid">
+        <div class="ppt-card">
+          <h3>Which data model will I live with?</h3>
+          <p>A new site gets its data model from the template. If you need the enhanced data model, pick a template from that group. Moving a standard data model site later means a migration, and the migration utility only supports the templates listed as supported.</p>
+        </div>
+        <div class="ppt-card">
+          <h3>Does my environment qualify?</h3>
+          <p>Dynamics 365 templates need the matching Dynamics 365 apps in the environment and are not offered in the first-run site creation. Check the environment needs of each template before you commit to a start date.</p>
+        </div>
+        <div class="ppt-card">
+          <h3>How many sites can I run?</h3>
+          <p>Most Power Pages templates allow up to 50 sites per environment, some allow only one, and for some Microsoft Learn says nothing. Plan your development, test and production environments with that limit in mind.</p>
+        </div>
+      </div>
+      <p class="ppt-note">More references: <a href="/en/tools/power-pages-building-blocks-reference/">Power Pages building blocks</a>, <a href="/en/tools/power-pages-deployment-reference/">deployment reference</a> and <a href="/en/tools/power-pages-security-reference/">security reference</a>.</p>
+    </div>
+  </section>
+
   <section class="ppt-section ppt-section--last">
     <div class="ppt-wrap ppt-foot">
       <div class="ppt-kicker">Method</div>
@@ -240,58 +280,12 @@
 
 <script>
 (function () {
-  var L = 'https://learn.microsoft.com/power-pages/';
-  var T = {
-    family: { pp: 'Power Pages', d365: 'Dynamics 365' },
-    model: { edm: 'Enhanced data model', sdm: 'Standard data model', nd: 'Not documented' },
-    mig: { yes: 'Supported', no: 'Not supported', nd: 'Not documented', conflict: 'Learn contradicts itself' },
-    conflictNote: 'Microsoft Learn contradicts itself here. The migration overview lists this template as supported by <code>pac pages migrate-datamodel</code> (CLI 2.11.2, CDSBasePortal 9.3.2607 and PowerPages_Core 1.0.2605 or later). The enhanced data model page says sites from this template can\'t be migrated yet. Test the migration in a copy of your environment before you plan with it.',
-    limit: { '50': 'Up to 50', '1': 'One', nd: 'Not documented' },
-    newSites: 'New site from this template', migration: 'Migrate an existing SDM site', sites: 'Sites per environment', needs: 'Environment needs',
-    tables: 'Documented tables', pages: 'Documented pages', solution: 'EDM solution', source: 'Microsoft Learn page',
-    noInventory: 'Microsoft Learn describes what this template is for, but doesn\'t list its tables and pages.',
-    open: 'Open on Microsoft Learn →'
-  };
-  var DV = 'Dataverse environment';
-  var D365 = 'Dynamics 365 apps in the environment. Not offered in the first-run site creation.';
-  var data = [
-    { id: 'starter', fam: 'pp', name: 'Starter layout 1 to 5', desc: 'Building blocks for a custom site. Five variations with different layout, images and colours.', model: 'edm', mig: 'yes', limit: '50', needs: DV,
-      tables: ['Feedback (Feedback)'], pages: ['Home page', 'Subpages', 'Contact us', 'Search results'], solution: 'DefaultPortalTemplate_V2, PowerPages_BlankDesign002_V2 to 005_V2', src: L + 'templates/starter-layout' },
-    { id: 'blank', fam: 'pp', name: 'Blank page', desc: 'A home page with header, footer and a single section. For sites built to your exact specification.', model: 'edm', mig: 'yes', limit: '50', needs: DV,
-      tables: [], pages: ['Home page'], solution: 'PowerPages_BlankTemplate_V2', src: L + 'templates/blank' },
-    { id: 'apps', fam: 'pp', name: 'Application processing', desc: 'Application submission site, shown as a building permit portal: residents apply and track status, an administrator updates it.', model: 'edm', mig: 'yes', limit: '50', needs: DV,
-      tables: ['Application (bp_DefaultApplication)', 'Permit (bp_Permit)', 'Permit Steps (bp_PermitSteps)'], pages: ['Home', 'Default Permit', 'Summary', 'View My Permits', '[Admin] Home Page', 'Access Denied', 'Page Not Found'], solution: 'PowerPages_BuildingPermit_V2', src: L + 'templates/building-permit' },
-    { id: 'program', fam: 'pp', name: 'Program registration', desc: 'Registration site, shown as after-school classes: parents register children, a school representative maintains the course catalogue.', model: 'edm', mig: 'yes', limit: '50', needs: DV,
-      tables: ['Contact (contact)', 'Course (msdynce_course)', 'Registration (msdynce_registration)'], pages: ['Home', 'Unregister Attendee', 'Add Attendee Profile', 'Attendee Information', 'My Registrations', 'Registration Success', 'View Course Details', 'Courses Home', 'Create Course', 'Duplicate Course', 'Delete Course', 'Edit Course'], solution: 'PowerPages_ProgramRegistration_V2', src: L + 'templates/after-school' },
-    { id: 'meetings', fam: 'pp', name: 'Schedule and manage meetings', desc: 'Scheduling site, shown as bank appointments: customers book, cancel and reschedule, representatives manage availability.', model: 'edm', mig: 'yes', limit: '50', needs: DV,
-      tables: ['Appointment (appointment)', 'Appointment request (msdyn_appointmentrequest)', 'Contact (contact)', 'Feedback (feedback)', 'Account (account)'], pages: ['Home', 'C2 Book an Appointment', 'C2 Cancel Appointment', 'C2 Cancel Confirmation', 'C2 Reschedule Appointment', 'Search', 'C1 Home', 'C1 Specialties', 'C1 Cancel Appointment', 'C1 Edit Appointment', 'C1 Edit Unavailability', 'C1 Reschedule Appointment', 'Create Unavailability', 'Profile', 'getAllAppointments', 'Access Denied', 'Page Not Found'], solution: 'PowerPages_BookMeeting_V2', src: L + 'templates/book-a-meeting' },
-    { id: 'faq', fam: 'pp', name: 'Frequently asked questions', preview: true, desc: 'Answers organised by topic, subtopic and article, with a no-code administrator experience for the content.', model: 'edm', mig: 'yes', limit: '50', needs: DV,
-      tables: ['Article (faq_Article)', 'Topic (faq_Topic)', 'Feedback (Feedback)'], pages: ['Home', 'Topics', 'Article', 'Search Results', 'Contact Us Submitted', 'Page not found', 'Access denied', '[Admin] Articles', '[Admin] Topics', 'Contact Us', '[Admin] Article Details', '[Admin] Create Subtopic', '[Admin] Edit Article', '[Admin] Edit Subtopic', '[Admin] Edit Topic', '[Admin] Topic Details', '[Admin] View Article'], solution: 'PowerPages_FAQ_V2', src: L + 'templates/frequently-asked-questions' },
-    { id: 'css', fam: 'd365', name: 'Customer self-service', desc: 'Self-service knowledge and support: customers find articles, follow their cases and give feedback.', model: 'edm', mig: 'conflict', limit: '50', needs: D365 + ' Core Package v1.1.2602.230 or later for the enhanced data model.',
-      solution: 'PowerPages_CustomerPortal_V2', src: L + 'templates/dynamics-365-apps/overview' },
-    { id: 'partner', fam: 'd365', name: 'Partner', desc: 'Shared activities with resellers, distributors, suppliers or partners. Field Service and Project Operations options need their packages installed.', model: 'edm', mig: 'conflict', limit: '1', needs: D365 + ' Core Package v1.1.2602.230 or later for the enhanced data model.',
-      solution: 'PowerPages_PartnerPortal_V2', src: L + 'templates/dynamics-365-apps/overview' },
-    { id: 'ess', fam: 'd365', name: 'Employee self-service', desc: 'Streamlines common employee tasks and gives employees one definitive source of knowledge.', model: 'edm', mig: 'conflict', limit: '50', needs: D365 + ' Core Package v1.1.2602.230 or later for the enhanced data model.',
-      solution: 'PowerPages_ESSPortal_V2', src: L + 'templates/dynamics-365-apps/overview' },
-    { id: 'community', fam: 'd365', name: 'Community', desc: 'Peer-to-peer support between customers and experts with knowledge articles, forums, blogs, comments and ratings.', model: 'edm', mig: 'conflict', limit: '50', needs: D365 + ' Core Package v1.1.2602.230 or later for the enhanced data model.',
-      solution: 'PowerPages_CommunityPortal_V2', src: L + 'templates/dynamics-365-apps/overview' },
-    { id: 'customerportal', fam: 'd365', name: 'Customer Portal', desc: 'Listed by Microsoft as a Dynamics 365 template that always creates a standard data model site.', model: 'sdm', mig: 'no', limit: 'nd', needs: D365,
-      src: L + 'admin/enhanced-data-model' },
-    { id: 'fieldservice', fam: 'd365', name: 'Field Service customer', desc: 'Customers book and manage appointments, track their technician and give feedback. Needs a Field Service licence.', model: 'sdm', mig: 'no', limit: '1', needs: D365,
-      src: L + 'templates/dynamics-365-apps/overview' },
-    { id: 'modern', fam: 'd365', name: 'Modern community', desc: 'Customers post and back suggestions, building a crowd-sourced portfolio of ideas. Part of Customer Service community.', model: 'sdm', mig: 'no', limit: '1', needs: D365,
-      src: L + 'templates/dynamics-365-apps/overview' },
-    { id: 'returns', fam: 'd365', name: 'Order returns', preview: true, desc: 'Customers return orders and follow return and refund status. Integrates with Dynamics 365 Intelligent Order Management.', model: 'sdm', mig: 'no', limit: '1', needs: D365,
-      src: L + 'templates/dynamics-365-apps/overview' },
-    { id: 'scm', fam: 'd365', name: 'Supply Chain Management customer site', desc: 'B2B site for sales order processing: customers create and view orders in the connected Supply Chain Management environment.', model: 'nd', mig: 'no', limit: '1', needs: D365,
-      src: L + 'templates/dynamics-365-apps/overview' },
-    { id: 'events', fam: 'd365', name: 'Event portal', desc: 'Event details, sessions, speakers and registration for customers with Customer Insights - Journeys.', model: 'nd', mig: 'no', limit: 'nd', needs: D365,
-      src: L + 'templates/dynamics-365-apps/overview' }
-  ];
+  var X = {"T":{"family":{"pp":"Power Pages","d365":"Dynamics 365"},"model":{"edm":"Enhanced data model","sdm":"Standard data model","nd":"Not documented"},"mig":{"yes":"Supported","no":"Not supported","nd":"Not documented","conflict":"Learn contradicts itself"},"conflictNote":"Microsoft Learn contradicts itself here. The migration overview lists this template as supported by <code>pac pages migrate-datamodel</code> (CLI 2.11.2, CDSBasePortal 9.3.2607 and PowerPages_Core 1.0.2605 or later). The enhanced data model page says sites from this template can't be migrated yet. Test the migration in a copy of your environment before you plan with it.","limit":{"1":"One","50":"Up to 50","nd":"Not documented"},"newSites":"New site from this template","migration":"Migrate an existing SDM site","sites":"Sites per environment","needs":"Environment needs","tables":"Documented tables","pages":"Documented pages","solution":"EDM solution","source":"Microsoft Learn page","noInventory":"Microsoft Learn describes what this template is for, but doesn't list its tables and pages.","open":"Open on Microsoft Learn →","previewTag":"Preview"},"data":[{"id":"starter","fam":"pp","name":"Starter layout 1 to 5","desc":"Building blocks for a custom site. Five variations with different layout, images and colours.","model":"edm","mig":"yes","limit":"50","needs":"Dataverse environment","tables":["Feedback (Feedback)"],"pages":["Home page","Subpages","Contact us","Search results"],"solution":"DefaultPortalTemplate_V2, PowerPages_BlankDesign002_V2 to 005_V2","src":"https://learn.microsoft.com/power-pages/templates/starter-layout"},{"id":"blank","fam":"pp","name":"Blank page","desc":"A home page with header, footer and a single section. For sites built to your exact specification.","model":"edm","mig":"yes","limit":"50","needs":"Dataverse environment","tables":[],"pages":["Home page"],"solution":"PowerPages_BlankTemplate_V2","src":"https://learn.microsoft.com/power-pages/templates/blank"},{"id":"apps","fam":"pp","name":"Application processing","desc":"Application submission site, shown as a building permit portal: residents apply and track status, an administrator updates it.","model":"edm","mig":"yes","limit":"50","needs":"Dataverse environment","tables":["Application (bp_DefaultApplication)","Permit (bp_Permit)","Permit Steps (bp_PermitSteps)"],"pages":["Home","Default Permit","Summary","View My Permits","[Admin] Home Page","Access Denied","Page Not Found"],"solution":"PowerPages_BuildingPermit_V2","src":"https://learn.microsoft.com/power-pages/templates/building-permit"},{"id":"program","fam":"pp","name":"Program registration","desc":"Registration site, shown as after-school classes: parents register children, a school representative maintains the course catalogue.","model":"edm","mig":"yes","limit":"50","needs":"Dataverse environment","tables":["Contact (contact)","Course (msdynce_course)","Registration (msdynce_registration)"],"pages":["Home","Unregister Attendee","Add Attendee Profile","Attendee Information","My Registrations","Registration Success","View Course Details","Courses Home","Create Course","Duplicate Course","Delete Course","Edit Course"],"solution":"PowerPages_ProgramRegistration_V2","src":"https://learn.microsoft.com/power-pages/templates/after-school"},{"id":"meetings","fam":"pp","name":"Schedule and manage meetings","desc":"Scheduling site, shown as bank appointments: customers book, cancel and reschedule, representatives manage availability.","model":"edm","mig":"yes","limit":"50","needs":"Dataverse environment","tables":["Appointment (appointment)","Appointment request (msdyn_appointmentrequest)","Contact (contact)","Feedback (feedback)","Account (account)"],"pages":["Home","C2 Book an Appointment","C2 Cancel Appointment","C2 Cancel Confirmation","C2 Reschedule Appointment","Search","C1 Home","C1 Specialties","C1 Cancel Appointment","C1 Edit Appointment","C1 Edit Unavailability","C1 Reschedule Appointment","Create Unavailability","Profile","getAllAppointments","Access Denied","Page Not Found"],"solution":"PowerPages_BookMeeting_V2","src":"https://learn.microsoft.com/power-pages/templates/book-a-meeting"},{"id":"faq","fam":"pp","name":"Frequently asked questions","preview":true,"desc":"Answers organised by topic, subtopic and article, with a no-code administrator experience for the content.","model":"edm","mig":"yes","limit":"50","needs":"Dataverse environment","tables":["Article (faq_Article)","Topic (faq_Topic)","Feedback (Feedback)"],"pages":["Home","Topics","Article","Search Results","Contact Us Submitted","Page not found","Access denied","[Admin] Articles","[Admin] Topics","Contact Us","[Admin] Article Details","[Admin] Create Subtopic","[Admin] Edit Article","[Admin] Edit Subtopic","[Admin] Edit Topic","[Admin] Topic Details","[Admin] View Article"],"solution":"PowerPages_FAQ_V2","src":"https://learn.microsoft.com/power-pages/templates/frequently-asked-questions"},{"id":"css","fam":"d365","name":"Customer self-service","desc":"Self-service knowledge and support: customers find articles, follow their cases and give feedback.","model":"edm","mig":"conflict","limit":"50","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation. Core Package v1.1.2602.230 or later for the enhanced data model.","solution":"PowerPages_CustomerPortal_V2","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"},{"id":"partner","fam":"d365","name":"Partner","desc":"Shared activities with resellers, distributors, suppliers or partners. Field Service and Project Operations options need their packages installed.","model":"edm","mig":"conflict","limit":"1","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation. Core Package v1.1.2602.230 or later for the enhanced data model.","solution":"PowerPages_PartnerPortal_V2","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"},{"id":"ess","fam":"d365","name":"Employee self-service","desc":"Streamlines common employee tasks and gives employees one definitive source of knowledge.","model":"edm","mig":"conflict","limit":"50","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation. Core Package v1.1.2602.230 or later for the enhanced data model.","solution":"PowerPages_ESSPortal_V2","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"},{"id":"community","fam":"d365","name":"Community","desc":"Peer-to-peer support between customers and experts with knowledge articles, forums, blogs, comments and ratings.","model":"edm","mig":"conflict","limit":"50","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation. Core Package v1.1.2602.230 or later for the enhanced data model.","solution":"PowerPages_CommunityPortal_V2","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"},{"id":"customerportal","fam":"d365","name":"Customer Portal","desc":"Listed by Microsoft as a Dynamics 365 template that always creates a standard data model site.","model":"sdm","mig":"no","limit":"nd","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation.","src":"https://learn.microsoft.com/power-pages/admin/enhanced-data-model"},{"id":"fieldservice","fam":"d365","name":"Field Service customer","desc":"Customers book and manage appointments, track their technician and give feedback. Needs a Field Service licence.","model":"sdm","mig":"no","limit":"1","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation.","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"},{"id":"modern","fam":"d365","name":"Modern community","desc":"Customers post and back suggestions, building a crowd-sourced portfolio of ideas. Part of Customer Service community.","model":"sdm","mig":"no","limit":"1","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation.","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"},{"id":"returns","fam":"d365","name":"Order returns","preview":true,"desc":"Customers return orders and follow return and refund status. Integrates with Dynamics 365 Intelligent Order Management.","model":"sdm","mig":"no","limit":"1","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation.","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"},{"id":"scm","fam":"d365","name":"Supply Chain Management customer site","desc":"B2B site for sales order processing: customers create and view orders in the connected Supply Chain Management environment.","model":"nd","mig":"no","limit":"1","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation.","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"},{"id":"events","fam":"d365","name":"Event portal","desc":"Event details, sessions, speakers and registration for customers with Customer Insights - Journeys.","model":"nd","mig":"no","limit":"nd","needs":"Dynamics 365 apps in the environment. Not offered in the first-run site creation.","src":"https://learn.microsoft.com/power-pages/templates/dynamics-365-apps/overview"}]};
+  var T = X.T;
+  var data = X.data;
 
   var picks = document.getElementById('ppt-picks');
   var detail = document.getElementById('ppt-detail');
-  var tbody = document.getElementById('ppt-tbody');
   var select = document.getElementById('ppt-select');
   var current = 'apps';
 
@@ -340,15 +334,6 @@
       '<p><a href="' + t.src + '" target="_blank" rel="noopener">' + T.open + '</a></p>';
   }
 
-  function renderTable() {
-    tbody.innerHTML = data.map(function (t) {
-      return '<tr><td><b>' + esc(t.name) + '</b>' + (t.preview ? ' <span class="ppt-tag ppt-tag--ghost">Preview</span>' : '') + '</td>' +
-        '<td>' + T.family[t.fam] + '</td>' +
-        '<td>' + mark(t.model) + ' ' + T.model[t.model] + '</td>' +
-        '<td>' + mark(t.mig) + ' ' + T.mig[t.mig] + '</td>' +
-        '<td>' + T.limit[t.limit] + '</td></tr>';
-    }).join('');
-  }
 
   function choose(id) {
     current = id; renderPicks(); renderDetail();
@@ -360,7 +345,7 @@
   });
   select.addEventListener('change', function () { choose(select.value); });
 
-  renderPicks(); renderDetail(); renderTable();
+  renderPicks(); renderDetail();
 })();
 </script>
 
