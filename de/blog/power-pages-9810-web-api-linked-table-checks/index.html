@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz. Was ändert sich auf Ihrer Site?</title>
+<meta name="description" content="Power Pages 9.8.10 ergänzt Prüfungen pro Datensatz für verknüpfte Tabellen in der Portal Web API. Tests vor und nach dem Update auf 9.8.9 und 9.8.10, dazu eine Checkliste.">
+<link rel="canonical" href="https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Tino Rabe">
+<meta name="theme-color" content="#ffffff">
+<meta name="geo.region" content="DE-SH">
+<meta name="geo.placename" content="Schönkirchen">
+<link rel="alternate" hreflang="de" href="https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/">
+<link rel="alternate" hreflang="en-GB" href="https://tinorabe.de/en/blog/power-pages-9810-web-api-linked-table-checks/">
+<link rel="alternate" hreflang="x-default" href="https://tinorabe.de/en/blog/power-pages-9810-web-api-linked-table-checks/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Tino Rabe">
+<meta property="og:title" content="Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz. Was ändert sich auf Ihrer Site?">
+<meta property="og:description" content="Power Pages 9.8.10 ergänzt Prüfungen pro Datensatz für verknüpfte Tabellen in der Portal Web API. Tests vor und nach dem Update auf 9.8.9 und 9.8.10, dazu eine Checkliste.">
+<meta property="og:url" content="https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/">
+<meta property="og:image" content="https://tinorabe.de/assets/img/og/artikel/de-power-pages-9810-web-api-linked-table-checks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz. Was ändert sich auf Ihrer Site?">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta property="article:author" content="https://www.linkedin.com/in/tinorabe/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz. Was ändert sich auf Ihrer Site?">
+<meta name="twitter:description" content="Power Pages 9.8.10 ergänzt Prüfungen pro Datensatz für verknüpfte Tabellen in der Portal Web API. Tests vor und nach dem Update auf 9.8.9 und 9.8.10, dazu eine Checkliste.">
+<meta name="twitter:image" content="https://tinorabe.de/assets/img/og/artikel/de-power-pages-9810-web-api-linked-table-checks.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tinorabe.de/#website",
+      "url": "https://tinorabe.de/",
+      "name": "Tino Rabe",
+      "description": "Dynamics 365 CRM & Power Platform Berater, Power Pages Spezialist",
+      "publisher": { "@id": "https://tinorabe.de/#person" },
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://tinorabe.de/#organization",
+      "name": "Tino Rabe · Amingi",
+      "alternateName": "Tino Rabe, Dynamics 365 CRM & Power Platform Berater",
+      "url": "https://tinorabe.de/",
+      "image": "https://tinorabe.de/assets/img/tino-rabe.webp",
+      "logo": "https://tinorabe.de/logo-512.png",
+      "description": "Freiberufliche Beratung und Umsetzung für Dynamics 365 Sales, Customer Service und Field Service, Power Platform und Power Pages. Kundenportale, Partnerportale, Security-Audits und Betrieb.",
+      "email": "tino@amingi.net",
+      "telephone": "+49 157 55 999 046",
+      "priceRange": "€€",
+      "address": { "@type": "PostalAddress", "streetAddress": "Söhren 41", "postalCode": "24232", "addressLocality": "Schönkirchen", "addressCountry": "DE" },
+      "founder": { "@id": "https://tinorabe.de/#person" },
+      "areaServed": [
+        { "@type": "Country", "name": "Deutschland" },
+        { "@type": "Country", "name": "Österreich" },
+        { "@type": "Country", "name": "Schweiz" }
+      ],
+      "knowsLanguage": ["de", "en"],
+      "sameAs": ["https://www.linkedin.com/in/tinorabe/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tinorabe.de/#person",
+      "name": "Tino Rabe",
+      "url": "https://tinorabe.de/",
+      "image": "https://tinorabe.de/assets/img/tino-rabe.webp",
+      "jobTitle": "Dynamics 365 CRM & Power Platform Berater, Power Pages Spezialist",
+      "email": "mailto:tino@amingi.net",
+      "worksFor": { "@id": "https://tinorabe.de/#organization" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Schönkirchen", "addressCountry": "DE" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Fachhochschule Kiel" },
+      "award": "Microsoft Most Valuable Professional (MVP) für Power Pages, 2024 bis 2026",
+      "knowsAbout": ["Dynamics 365 Sales", "Dynamics 365 Customer Service", "Dynamics 365 Field Service", "Microsoft Power Platform", "Dataverse", "Microsoft Power Pages", "Power Automate", "Modellgesteuerte Apps", "Kundenportale", "Partnerportale", "Microsoft Entra External ID"],
+      "knowsLanguage": ["de", "en"],
+      "sameAs": ["https://www.linkedin.com/in/tinorabe/"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/#webpage",
+      "url": "https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/",
+      "name": "Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz. Was ändert sich auf Ihrer Site?",
+      "description": "Power Pages 9.8.10 ergänzt Prüfungen pro Datensatz für verknüpfte Tabellen in der Portal Web API. Tests vor und nach dem Update auf 9.8.9 und 9.8.10, dazu eine Checkliste.",
+      "isPartOf": { "@id": "https://tinorabe.de/#website" },
+      "about": { "@id": "https://tinorabe.de/#person" },
+      "primaryImageOfPage": "https://tinorabe.de/assets/img/og/artikel/de-power-pages-9810-web-api-linked-table-checks.png",
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/#article",
+      "headline": "Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz. Was ändert sich auf Ihrer Site?",
+      "description": "Power Pages 9.8.10 ergänzt Prüfungen pro Datensatz für verknüpfte Tabellen in der Portal Web API. Tests vor und nach dem Update auf 9.8.9 und 9.8.10, dazu eine Checkliste.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": { "@id": "https://tinorabe.de/#person" },
+      "publisher": { "@id": "https://tinorabe.de/#person" },
+      "mainEntityOfPage": { "@id": "https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/#webpage" },
+      "image": "https://tinorabe.de/assets/img/og/artikel/de-power-pages-9810-web-api-linked-table-checks.png",
+      "inLanguage": "de-DE",
+      "keywords": "Power Pages 9.8.10, Power Pages Web API, Tabellenberechtigungen, $expand, FetchXML link-entity, verknüpfte Tabelle, Zugriffsprüfung pro Datensatz, 90040120, Power Pages Sicherheitsupdate, Power Pages Release Notes",
+      "articleSection": "Sicherheit"
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=0314eb3e">
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/content.css?v=2ef36a9a">
+<link rel="stylesheet" href="/assets/css/tw-content.css?v=0412a726">
+</head>
+<body><a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="top">
+  <div class="wrap"><div class="g12">
+    <a class="wm" href="/" aria-label="Tino Rabe, Startseite">Tino Rabe<i></i></a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        
+        
+        <li><a href="/leistungen/dynamics-365-crm/">Umsetzung</a></li>
+        
+        <li><a href="/leistungen/security-audit/">Security-Audit</a></li>
+        
+        <li><a href="/leistungen/care/">Care</a></li>
+        
+        <li><a href="/referenzen/">Referenzen</a></li>
+        
+        <li><a href="/artikel/" aria-current="page">Artikel</a></li>
+        
+        <li><a href="/ueber-mich/">Über mich</a></li>
+        
+        <li><a href="/kontakt/">Kontakt</a></li>
+        
+        <li class="sprache"><a href="/en/blog/power-pages-9810-web-api-linked-table-checks/" hreflang="en" lang="en" title="English version">English</a></li>
+      </ul>
+    </nav>
+  </div></div>
+</header>
+<main id="inhalt">
+<article class="art">
+  <header class="wrap art-kopf"><div class="g12">
+    <p class="art-meta">
+      <a href="/artikel/">Artikel</a><span>Sicherheit</span>
+      <time datetime="2026-12-10">10. Dezember 2026</time><span>6 Min. Lesezeit</span><a href="/en/blog/power-pages-9810-web-api-linked-table-checks/" hreflang="en" lang="en">English version</a>
+    </p>
+    <h1 class="art-h1">Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz. Was ändert sich auf Ihrer Site?</h1>
+    <p class="art-lead">Power Pages 9.8.10 ergänzt Prüfungen pro Datensatz für verknüpfte Tabellen in der Portal Web API. Tests vor und nach dem Update auf 9.8.9 und 9.8.10, dazu eine Checkliste.</p>
+  </div></header>
+
+  <div class="wrap"><div class="g12 art-raster">
+    <aside class="art-toc" aria-label="Inhalt">
+      <p class="art-toc-l">Inhalt</p>
+      <ol id="toc"></ol>
+    </aside>
+    <div class="art-body tw" id="artikel">
+      
+<div class="prose prose-lg max-w-none mb-8">
+  <p class="text-xl text-gray-700 leading-relaxed">In den Release Notes zu Power Pages 9.8.10 steht ein Satz, über den man leicht hinwegliest:</p>
+</div>
+  <blockquote class="border-l-4 border-blue-600 pl-6 py-2 my-8 text-xl text-gray-800">Applied record-level access checks to caller-supplied linked-table queries in the portal Web API.</blockquote>
+  <p class="text-gray-700 leading-relaxed mb-6">Keine neue Einstellung, kein Abkündigungsdatum, keine Migrationsanleitung. Nur ein Satz in der Liste unter „Functionality“. Wichtig ist er trotzdem, aus zwei Gründen. Er schließt eine Lücke darin, wie die Portal Web API Joins autorisiert. Und wenn Ihre Site unbemerkt auf diese Lücke angewiesen ist, liefern manche Abfragen nach dem Update weniger Daten.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Ich habe das auf einer Demo-Site zweimal getestet: auf 9.8.9 vor dem Update und erneut auf 9.8.10 danach. Hier steht, was ich gefunden habe, was das Update geändert hat und was Sie prüfen sollten, während 9.8.10 auf den Produktiv-Sites ankommt.</p>
+<section class="mb-16">
+  <h2 class="text-3xl font-bold mb-6 text-gray-900">Was „caller-supplied linked-table queries“ bedeutet</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">In der Portal Web API bestimmt der Aufrufer, wie Tabellen verknüpft werden. Microsoft dokumentiert drei Wege, eine verknüpfte Tabelle einzubeziehen:</p>
+  <ol class="space-y-3 text-gray-700 mb-6 list-decimal pl-5">
+    <li><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$expand</code> auf eine Navigationseigenschaft, zum Beispiel <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm" style="overflow-wrap:anywhere">contacts?$select=fullname&amp;$expand=parentcustomerid_account($select=name)</code></li>
+    <li><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$filter</code> über eine Navigationseigenschaft, zum Beispiel <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm" style="overflow-wrap:anywhere">parentcustomerid_account/name eq 'Contoso'</code></li>
+    <li>Eine FetchXML-Abfrage im Parameter <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">fetchXml</code> mit einem oder mehreren <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">link-entity</code>-Elementen</li>
+  </ol>
+  <p class="text-gray-700 leading-relaxed mb-6">Die Haupttabelle ist in allen drei Fällen durch ihre Tabellenberechtigung abgedeckt. Die Release Note beantwortet die Frage: Was gilt für die Datensätze in der <em>verknüpften</em> Tabelle?</p>
+</section>
+<section class="mb-16">
+  <h2 class="text-3xl font-bold mb-6 text-gray-900">Was ich auf 9.8.9 und 9.8.10 gemessen habe</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Testaufbau auf einer Power-Pages-Demo-Site, Runtime 9.8.9.29, erweitertes Datenmodell:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li>Haupttabelle <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">contact</code>, Web API aktiviert, Tabellenberechtigung Global Read für Authenticated Users.</li>
+    <li>Verknüpfte Tabelle <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">account</code>, Web API aktiviert, mit zwei Testdatensätzen. Der angemeldete Benutzer darf nur einen davon lesen (Tabellenberechtigung mit Kontaktbereich über <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">account_primary_contact</code>).</li>
+    <li>Vier Testkontakte: zwei mit dem lesbaren Account verknüpft, einer mit dem Account, den der Benutzer nicht lesen darf, einer ohne Account.</li>
+  </ul>
+  <p class="text-gray-700 leading-relaxed mb-6">Jede Abfrage unten lief als derselbe angemeldete Benutzer, nach einer Aktualisierung des Caches.</p>
+  <div class="overflow-x-auto mb-8">
+    <table class="w-full border-collapse bg-white rounded-xl overflow-hidden">
+      <thead>
+        <tr>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Form der Abfrage</th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Überhaupt keine Leseberechtigung auf <code class="bg-gray-100 px-1 rounded font-mono text-xs">account</code></th>
+          <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Leseberechtigung auf <code class="bg-gray-100 px-1 rounded font-mono text-xs">account</code>, aber nicht für diesen Datensatz</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        <tr class="border-b border-gray-200">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">$expand</code> auf einwertige Navigationseigenschaft</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">403</code>, Code <code class="bg-gray-100 px-1 rounded font-mono text-xs">90040120</code></td>
+          <td class="p-4">Kontakt geliefert, erweiterter Account ist <code class="bg-gray-100 px-1 rounded font-mono text-xs">null</code></td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">$filter</code> über Navigationseigenschaft</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">403</code>, Code <code class="bg-gray-100 px-1 rounded font-mono text-xs">90040120</code></td>
+          <td class="p-4">Kontakt trifft nicht zu</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4">FetchXML <code class="bg-gray-100 px-1 rounded font-mono text-xs">link-entity</code>, Inner Join</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">403</code>, Code <code class="bg-gray-100 px-1 rounded font-mono text-xs">90040120</code></td>
+          <td class="p-4">Kontakt fällt weg</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4">FetchXML <code class="bg-gray-100 px-1 rounded font-mono text-xs">link-entity</code>, Outer Join</td>
+          <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">403</code>, Code <code class="bg-gray-100 px-1 rounded font-mono text-xs">90040120</code></td>
+          <td class="p-4">Kontakt geliefert, Account-Spalten fehlen</td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="p-4">FetchXML <code class="bg-gray-100 px-1 rounded font-mono text-xs">link-entity</code>, <code class="bg-gray-100 px-1 rounded font-mono text-xs">exists</code> / <code class="bg-gray-100 px-1 rounded font-mono text-xs">in</code></td>
+          <td class="p-4">nicht getestet</td>
+          <td class="p-4">Kontakt fällt weg</td>
+        </tr>
+        <tr class="border-b border-gray-200 bg-gray-50">
+          <td class="p-4">FetchXML-Aggregat, gruppiert nach verknüpfter Spalte</td>
+          <td class="p-4">nicht getestet</td>
+          <td class="p-4">Nur der lesbare Account wird gezählt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="mb-8">
+    <img src="/assets/images/blog/power-pages-9810-web-api-linked-table-checks/expand-null-api-response.png" alt="API-Antwort der $expand-Abfrage: c1 und c2 zeigen den lesbaren Account, c3 liefert null, weil der Benutzer dessen Account nicht lesen darf, c4 hat keinen Account." class="rounded-xl border border-gray-200 w-full" loading="lazy">
+    <figcaption class="text-sm text-gray-500 mt-2">Abb. 1: Gleiche Abfrage, gleicher Benutzer. Der verknüpfte Account, den der Benutzer nicht lesen darf, kommt als null zurück. Runtime 9.8.9.29.</figcaption>
+  </figure>
+  <p class="text-gray-700 leading-relaxed mb-6">Für die Abfrageformen, die die meisten Sites nutzen, hat 9.8.9 also bereits beide Prüfungen gemacht: die Prüfung auf Tabellenebene (keine Berechtigung, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">403</code>) und die Prüfung pro Datensatz in der verknüpften Tabelle (kein Zugriff auf <em>diesen</em> Datensatz, keine Daten). Wenn Ihr Code nur diese Formen nutzt, sollte das Update an Ihren Ergebnissen nichts ändern.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Am 10. Dezember 2026 habe ich die Matrix auf derselben Site wiederholt, jetzt auf Runtime 9.8.10.19, gleicher Benutzer, gleiche Datensätze. Jedes Ergebnis in der rechten Spalte war identisch. Die linke Spalte (überhaupt keine Berechtigung auf <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">account</code>) habe ich auf 9.8.10 nicht wiederholt.</p>
+</section>
+<section class="mb-16">
+  <h2 class="text-3xl font-bold mb-6 text-gray-900">Was behebt 9.8.10 dann?</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">In meinen Tests hat ein selteneres FetchXML-Konstrukt auf 9.8.9 die Prüfung pro Datensatz für die verknüpfte Tabelle nicht angewendet. Ein angemeldeter Benutzer konnte damit herausfinden, ob ein verknüpfter Datensatz, den er nicht lesen darf, eine Bedingung erfüllt. Das ist ein Informationsabfluss, auch wenn keine einzige Spalte des verknüpften Datensatzes zurückkommt.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Die Abfrage zeige ich hier bewusst nicht. Sites, die 9.8.10 noch nicht erhalten haben, verhalten sich womöglich noch so, und dieser Artikel ist nicht der Ort, das Rezept zu verteilen. Microsofts Formulierung „record-level access checks to caller-supplied linked-table queries“ passt genau auf diese Art von Lücke. Auf 9.8.10.19 trifft dasselbe Konstrukt den verknüpften Datensatz, den der Benutzer nicht lesen darf, nicht mehr: Es liefert keine Zeilen. Eine Kontrollabfrage gegen den lesbaren Account liefert weiterhin dessen zwei Kontakte, die Abfrage selbst funktioniert also. Die Lücke, die ich gefunden habe, ist geschlossen. Ob 9.8.10 mehr als diesen einen Fall schließt, sagt die Release Note nicht.</p>
+  <div class="pp-box pp-box--note p-6 mb-8">
+<p class="text-gray-800"><strong>Warum „weniger Zeilen“ die erwartete Nebenwirkung ist.</strong> Sobald die verknüpfte Tabelle pro Datensatz geprüft wird, trifft eine Abfrage, die auf verknüpfte Datensätze filtert, die der Benutzer nicht lesen darf, diese nicht mehr. Die Hauptzeilen, die nur über diese Datensätze qualifiziert waren, fallen weg. Das ist die Korrektur bei der Arbeit, kein Fehler.</p>
+</div>
+</section>
+<section class="mb-16">
+  <h2 class="text-3xl font-bold mb-6 text-gray-900">Läuft meine Site schon auf 9.8.10?</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Laut Microsofts Versionsübersicht ist 9.8.10 das Release vom Oktober 2026. Der Rollout läuft gestaffelt: zuerst Sites mit Early Upgrade, danach die übrigen. Meine Demo-Site hat Early Upgrade aktiviert. Sie lief am 30. November 2026 noch auf 9.8.9.29 und am 10. Dezember auf 9.8.10.19. In meinem Tenant hat das Message Center den Produktiv-Rollout für den 12. Dezember 2026, 02:00 bis 11:00 Uhr UTC, angekündigt. Prüfen Sie Ihr eigenes Message Center: Die Termine können je Tenant abweichen.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">So prüfen Sie Ihre Site: Power Platform Admin Center, <strong>Resources</strong>, <strong>Power Pages sites</strong>, Site auswählen und unter Site Details die <strong>Runtime version</strong> ablesen.</p>
+  <figure class="mb-8">
+    <img src="/assets/images/blog/power-pages-9810-web-api-linked-table-checks/ppac-runtime-version.png" alt="Power Platform Admin Center, Site Details der Demo-Site: Early Upgrade Yes, Runtime version 9.8.9.29." class="rounded-xl border border-gray-200 w-full" loading="lazy">
+    <figcaption class="text-sm text-gray-500 mt-2">Abb. 2: Runtime version und Early Upgrade in den Site Details, hier vor dem Update. Namen und IDs ersetzt.</figcaption>
+  </figure>
+  <p class="text-gray-700 leading-relaxed mb-6">Für das nächste Release: Wenn Sie eine Entwicklungs- oder Test-Site haben, aktivieren Sie dort <strong>Early Upgrade</strong>. Microsoft verteilt Early Upgrades mindestens eine Woche vor dem globalen Rollout. So haben Sie Zeit, vorher gegen die neue Version zu testen.</p>
+</section>
+<section class="mb-16">
+  <h2 class="text-3xl font-bold mb-6 text-gray-900">Checkliste für 9.8.10</h2>
+  <ol class="space-y-3 text-gray-700 mb-6 list-decimal pl-5">
+    <li><strong>Jede verknüpfte Abfrage erfassen.</strong> Durchsuchen Sie Web Templates, Web Files und SPA-Code nach <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$expand</code>, nach <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/</code> innerhalb von <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$filter</code> und nach <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">fetchXml</code> mit <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">link-entity</code>. Notieren Sie die Haupttabelle und jede verknüpfte Tabelle.</li>
+    <li><strong>Prüfen, ob es für jede verknüpfte Tabelle eine Tabellenberechtigung gibt.</strong> Stellen Sie für jede verknüpfte Tabelle fest, welche Tabellenberechtigung jeder Web-Rolle, die die Abfrage ausführt, Leserechte gibt. Keine Berechtigung bedeutet schon heute <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">403</code>.</li>
+    <li><strong>Den Bereich prüfen, nicht nur das Vorhandensein.</strong> Eine globale Berechtigung auf der Haupttabelle deckt keine Datensätze der verknüpften Tabelle ab. Der Bereich Contact, Account, Self oder Parent auf der verknüpften Tabelle entscheidet, welche verknüpften Datensätze jeder Benutzer sehen darf. Fragen Sie sich: Braucht die Abfrage verknüpfte Datensätze, die der Benutzer nicht lesen können sollte? Wenn ja, ist das ein Designproblem, kein Berechtigungsproblem.</li>
+    <li><strong>Nicht mit Global reparieren.</strong> Wenn eine Abfrage nach dem Update bricht, ist die schnelle Lösung eine Global-Read-Berechtigung auf der verknüpften Tabelle. Microsofts eigene Sicherheitsempfehlungen raten von globalem Zugriff auf sensible Geschäftsdaten ab, besonders wenn die Tabelle über die Web API erreichbar ist. Nutzen Sie einen beziehungsbasierten Bereich, oder verlagern Sie die Logik auf den Server.</li>
+    <li><strong>Pro Web-Rolle testen, nicht als Admin.</strong> Führen Sie jede verknüpfte Abfrage mit einem Testbenutzer für jede Web-Rolle aus, die sie nutzt. Vergleichen Sie Zeilenzahlen und erweiterte Werte vor und nach dem Update.</li>
+    <li><strong>Die Spaltenlisten der Web API explizit halten.</strong> Jede Spalte, die Sie auswählen, filtern, sortieren oder erweitern, muss in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Webapi/&lt;table&gt;/fields</code> ihrer eigenen Tabelle stehen, auch in der verknüpften. Wildcards werden ohnehin abgelöst.</li>
+  </ol>
+</section>
+<section class="mb-16">
+  <h2 class="text-3xl font-bold mb-8 text-gray-900">Verwandte Artikel</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <a href="/de/blog/wildcard-web-api-fix/" class="block bg-gray-50 hover:bg-gray-100 p-6 rounded-xl transition-all">
+      <span class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2 block">Web API</span>
+      <h3 class="text-xl font-bold mb-3 text-gray-900">Wildcard im Web API: Seit dem 14. September gesperrt. So fixen Sie es</h3>
+      <p class="text-gray-600 mb-4"></p>
+      <span class="font-semibold">Artikel lesen &rarr;</span>
+    </a>
+    <a href="/de/blog/power-pages-webapi-nm-relationships/" class="block bg-gray-50 hover:bg-gray-100 p-6 rounded-xl transition-all">
+      <span class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2 block">Web API</span>
+      <h3 class="text-xl font-bold mb-3 text-gray-900">N:M-Beziehungen in Power Pages lesen: Web API vs. Liquid FetchXML</h3>
+      <p class="text-gray-600 mb-4">Das dokumentierte Known Issue bei mehrstufigen Berechtigungen und warum FetchXML der Workaround ist.</p>
+      <span class="font-semibold">Artikel lesen &rarr;</span>
+    </a>
+  </div>
+</section>
+<section class="mb-16">
+  <h2 class="text-2xl font-bold mb-6 text-gray-900">Quellen</h2>
+  <ul class="space-y-2 text-sm text-gray-600 list-disc pl-5">
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-platform/released-versions/portals/pagesversion9810x" class="underline" target="_blank" rel="noopener">Power Pages version 9.8.10.x Release Notes</a>: Wortlaut der Release Note (geprüft am 30. November 2026)</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-platform/released-versions/portals" class="underline" target="_blank" rel="noopener">Released versions of Power Pages</a>: 9.8.10.x als Oktober 2026 geführt</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/read-operations" class="underline" target="_blank" rel="noopener">Query data using portals Web API</a>: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">$expand</code>, Navigationseigenschaften, Parameter <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">fetchXml</code></li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/web-api-overview#security-with-the-portal-web-api" class="underline" target="_blank" rel="noopener">Portals Web API overview, security</a>: Die Web API folgt den Tabellenberechtigungen</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/security/security-best-practices" class="underline" target="_blank" rel="noopener">Apply security best practices to your Power Pages site</a>: beziehungsbasierte Berechtigungen, kein Global für sensible Daten</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/admin/upgrade-site" class="underline" target="_blank" rel="noopener">Upgrade a Power Pages site</a>: Early Upgrade mindestens eine Woche vor dem globalen Rollout</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/admin/admin-overview" class="underline" target="_blank" rel="noopener">Use the admin center</a>: Site Details, Early Upgrade</li>
+    <li>Eigene Tests auf einer Power-Pages-Demo-Site, Runtime 9.8.9.29 (30. November 2026) und 9.8.10.19 (10. Dezember 2026)</li>
+    <li>Microsoft 365 Message Center meines eigenen Tenants: Ankündigung des Produktiv-Rollouts von 9.8.10, 12. Dezember 2026</li>
+  </ul>
+</section>
+
+
+    </div>
+  </div></div>
+
+  <div class="wrap"><div class="g12">
+    <aside class="art-cta">
+      <p class="art-cta-t">Wann wurde Ihr Portal zuletzt unabhängig geprüft?</p>
+      <p>Das Security-Audit zeigt, was durch Ihr Portal nach außen geht: Tabellenberechtigungen, Web API, Authentifizierung, Konfiguration. Sie erhalten einen Befundbericht mit Schweregraden und konkreten Maßnahmen. Festpreis ab 4.900 € netto.</p>
+      <p class="btns"><a class="btn" href="/leistungen/security-audit/">Zum Security-Audit</a><a class="txtlink" href="/kontakt/">Projekt anfragen</a></p>
+    </aside>
+    <footer class="art-autor">
+      <img src="/assets/img/tino-rabe-640.jpg" width="96" height="96" alt="" loading="lazy">
+      <p><b>Tino Rabe</b>Dynamics 365 CRM &amp; Power Platform Berater · Power Pages Spezialist<span>Ehemaliger Microsoft MVP für Power Pages</span></p>
+      <p class="art-ki">Dieser Beitrag ist mit KI-Unterstützung geschrieben. Idee, Konzept und Erfahrung stammen aus meiner Projektpraxis, jede fachliche Aussage ist von mir geprüft, vieles davon im Portal nachgestellt.</p>
+    </footer>
+  </div></div>
+</article>
+<script src="/assets/js/toc.js?v=a5959938" defer></script>
+
+</main>
+<footer class="site">
+  <div class="wrap"><div class="g12">
+    <div class="f1"><a class="wm" href="/">Tino Rabe<i></i></a></div>
+    <div class="f2">
+      <p>Dynamics 365 CRM &amp; Power Platform Berater · Power Pages Spezialist</p>
+      <p>Wöchentlich auf Englisch: Power Pages Weekly und der Newsletter „Power Pages Pro“ auf <a href="https://www.linkedin.com/in/tinorabe/" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div class="f3">
+      <p><a href="mailto:tino@amingi.net">tino@amingi.net</a><br><a class="footer-tel" href="tel:+4915755999046">+49 157 55 999 046</a><br><a href="https://www.linkedin.com/in/tinorabe/" rel="noopener">LinkedIn</a></p>
+      <p><a href="/impressum/">Impressum (Amingi, Inhaber Tino Rabe)</a><br><a href="/datenschutz/">Datenschutz</a><br><a href="#" data-cookie-settings>Cookie-Einstellungen</a></p>
+    </div>
+  </div></div>
+</footer>
+
+<div id="cookie-consent" class="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
+  <div class="wrap">
+    <p>Darf ich mit Microsoft Clarity auswerten, wie Besucher diese Seite nutzen? Clarity wird nur geladen, wenn Sie zustimmen. Ihre Wahl können Sie jederzeit unten auf der Seite unter „Cookie-Einstellungen“ ändern. <a href="/datenschutz/#clarity">Mehr in der Datenschutzerklärung</a>.</p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" id="cookie-consent-decline">Ablehnen</button>
+      <button type="button" class="consent-btn accept" id="cookie-consent-accept">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'trcookieconsent';
+    var LIVE = /(^|\.)tinorabe\.de$/.test(location.hostname);
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    function loadClarity() {
+      if (!LIVE || window.clarity) return;
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zgn6w74y83");
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    }
+    function dropCookies() {
+      ['_clck', '_clsk'].forEach(function (n) {
+        document.cookie = n + '=; Max-Age=0; path=/';
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+      });
+    }
+    function banner(show) { var el = document.getElementById('cookie-consent'); if (el) el.hidden = !show; }
+    function accept() { set('granted'); banner(false); loadClarity(); }
+    function decline() {
+      var was = get() === 'granted';
+      set('denied'); banner(false);
+      if (was) {
+        // Widerruf: Clarity löscht seine Cookies und beendet die Erfassung; danach neu laden, damit das Skript nicht mehr läuft
+        if (typeof window.clarity === 'function') window.clarity('consent', false);
+        dropCookies();
+        setTimeout(function () { location.reload(); }, 300);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var s = get();
+      if (s === 'granted') loadClarity(); else if (s !== 'denied') banner(true);
+      var a = document.getElementById('cookie-consent-accept');
+      var d = document.getElementById('cookie-consent-decline');
+      if (a) a.addEventListener('click', accept);
+      if (d) d.addEventListener('click', decline);
+      document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); banner(true); });
+      });
+    });
+  })();
+</script>
+
+<script src="/assets/js/anim.js?v=c846a427" defer></script>
+</body>
+</html>

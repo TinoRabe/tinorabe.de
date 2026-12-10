@@ -19,6 +19,15 @@
       <link>https://tinorabe.de/de/blog/</link>
     </image>
     <item>
+      <title><![CDATA[Power Pages 9.8.10 prüft verknüpfte Tabellen pro Datensatz. Was ändert sich auf Ihrer Site?]]></title>
+      <link>https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/</link>
+      <guid isPermaLink="true">https://tinorabe.de/de/blog/power-pages-9810-web-api-linked-table-checks/</guid>
+      <description><![CDATA[Power Pages 9.8.10 ergänzt Prüfungen pro Datensatz für verknüpfte Tabellen in der Portal Web API. Tests vor und nach dem Update auf 9.8.9 und 9.8.10, dazu eine Checkliste.]]></description>
+      <pubDate>10. Dezember 2026</pubDate>
+      <dc:creator>Tino Rabe</dc:creator>
+      <category>Sicherheit</category>
+    </item>
+    <item>
       <title><![CDATA[Interne Tools auf Dynamics 365: erst den Lizenzkontext prüfen, dann bauen]]></title>
       <link>https://tinorabe.de/de/blog/d365-power-pages-internal-users/</link>
       <guid isPermaLink="true">https://tinorabe.de/de/blog/d365-power-pages-internal-users/</guid>
