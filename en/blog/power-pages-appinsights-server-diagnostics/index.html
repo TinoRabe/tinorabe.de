@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Power Pages threw a 500? Server-side diagnostics now land in your Application Insights (preview)</title>
+<meta name="description" content="Two site settings export Power Pages server telemetry to your own Application Insights resource: requests, traces, exceptions, dependencies, auth events.">
+<link rel="canonical" href="https://tinorabe.de/en/blog/power-pages-appinsights-server-diagnostics/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Tino Rabe">
+<meta name="theme-color" content="#ffffff">
+<meta name="geo.region" content="DE-SH">
+<meta name="geo.placename" content="Schönkirchen">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Tino Rabe">
+<meta property="og:title" content="Power Pages threw a 500? Server-side diagnostics now land in your Application Insights (preview)">
+<meta property="og:description" content="Two site settings export Power Pages server telemetry to your own Application Insights resource: requests, traces, exceptions, dependencies, auth events.">
+<meta property="og:url" content="https://tinorabe.de/en/blog/power-pages-appinsights-server-diagnostics/">
+<meta property="og:image" content="https://tinorabe.de/assets/img/og/artikel/en-power-pages-appinsights-server-diagnostics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Power Pages threw a 500? Server-side diagnostics now land in your Application Insights (preview)">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:author" content="https://www.linkedin.com/in/tinorabe/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power Pages threw a 500? Server-side diagnostics now land in your Application Insights (preview)">
+<meta name="twitter:description" content="Two site settings export Power Pages server telemetry to your own Application Insights resource: requests, traces, exceptions, dependencies, auth events.">
+<meta name="twitter:image" content="https://tinorabe.de/assets/img/og/artikel/en-power-pages-appinsights-server-diagnostics.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tinorabe.de/#website",
+      "url": "https://tinorabe.de/",
+      "name": "Tino Rabe",
+      "description": "Dynamics 365 CRM & Power Platform Berater, Power Pages Spezialist",
+      "publisher": { "@id": "https://tinorabe.de/#person" },
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://tinorabe.de/#organization",
+      "name": "Tino Rabe · Amingi",
+      "alternateName": "Tino Rabe, Dynamics 365 CRM & Power Platform Berater",
+      "url": "https://tinorabe.de/",
+      "image": "https://tinorabe.de/assets/img/tino-rabe.webp",
+      "logo": "https://tinorabe.de/logo-512.png",
+      "description": "Freelance consulting and delivery for Dynamics 365 Sales, Customer Service and Field Service, Power Platform and Power Pages. Customer portals, partner portals, security audits and operations.",
+      "email": "tino@amingi.net",
+      "telephone": "+49 4348 9190633",
+      "priceRange": "€€",
+      "address": { "@type": "PostalAddress", "streetAddress": "Söhren 41", "postalCode": "24232", "addressLocality": "Schönkirchen", "addressCountry": "DE" },
+      "founder": { "@id": "https://tinorabe.de/#person" },
+      "areaServed": [
+        { "@type": "Country", "name": "Deutschland" },
+        { "@type": "Country", "name": "Österreich" },
+        { "@type": "Country", "name": "Schweiz" }
+      ],
+      "knowsLanguage": ["de", "en"],
+      "sameAs": ["https://www.linkedin.com/in/tinorabe/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tinorabe.de/#person",
+      "name": "Tino Rabe",
+      "url": "https://tinorabe.de/",
+      "image": "https://tinorabe.de/assets/img/tino-rabe.webp",
+      "jobTitle": "Dynamics 365 CRM & Power Platform consultant, Power Pages specialist",
+      "email": "mailto:tino@amingi.net",
+      "worksFor": { "@id": "https://tinorabe.de/#organization" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Schönkirchen", "addressCountry": "DE" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Fachhochschule Kiel" },
+      "award": "Microsoft Most Valuable Professional (MVP) for Power Pages, 2024 to 2026",
+      "knowsAbout": ["Dynamics 365 Sales", "Dynamics 365 Customer Service", "Dynamics 365 Field Service", "Microsoft Power Platform", "Dataverse", "Microsoft Power Pages", "Power Automate", "Model-driven apps", "Customer portals", "Partner portals", "Microsoft Entra External ID"],
+      "knowsLanguage": ["de", "en"],
+      "sameAs": ["https://www.linkedin.com/in/tinorabe/"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tinorabe.de/en/blog/power-pages-appinsights-server-diagnostics/#webpage",
+      "url": "https://tinorabe.de/en/blog/power-pages-appinsights-server-diagnostics/",
+      "name": "Power Pages threw a 500? Server-side diagnostics now land in your Application Insights (preview)",
+      "description": "Two site settings export Power Pages server telemetry to your own Application Insights resource: requests, traces, exceptions, dependencies, auth events.",
+      "isPartOf": { "@id": "https://tinorabe.de/#website" },
+      "about": { "@id": "https://tinorabe.de/#person" },
+      "primaryImageOfPage": "https://tinorabe.de/assets/img/og/artikel/en-power-pages-appinsights-server-diagnostics.png",
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tinorabe.de/en/blog/power-pages-appinsights-server-diagnostics/#article",
+      "headline": "Power Pages threw a 500? Server-side diagnostics now land in your Application Insights (preview)",
+      "description": "Two site settings export Power Pages server telemetry to your own Application Insights resource: requests, traces, exceptions, dependencies, auth events.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": { "@id": "https://tinorabe.de/#person" },
+      "publisher": { "@id": "https://tinorabe.de/#person" },
+      "mainEntityOfPage": { "@id": "https://tinorabe.de/en/blog/power-pages-appinsights-server-diagnostics/#webpage" },
+      "image": "https://tinorabe.de/assets/img/og/artikel/en-power-pages-appinsights-server-diagnostics.png",
+      "inLanguage": "en-GB",
+      "keywords": "Power Pages Application Insights, Power Pages monitoring, Power Pages server diagnostics, Power Pages Kusto queries, cloud_RoleInstance PowerPages Data Export, Server.Logger traces, Liquid log tag, PortalAuthenticationEvent, Power Pages 500 troubleshooting, Power Pages preview feature",
+      "articleSection": "Development"
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=0314eb3e">
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/content.css?v=2ef36a9a">
+<link rel="stylesheet" href="/assets/css/tw-content.css?v=b6c4d3b5">
+</head>
+<body><a class="skip" href="#inhalt">Skip to content</a>
+<header class="top">
+  <div class="wrap"><div class="g12">
+    <a class="wm" href="/en/" aria-label="Tino Rabe, home page">Tino Rabe<i></i></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        
+        
+        <li><a href="/en/services/dynamics-365-crm/">Delivery</a></li>
+        
+        <li><a href="/en/services/security-audit/">Security audit</a></li>
+        
+        <li><a href="/en/services/care/">Care</a></li>
+        
+        <li><a href="/en/references/">References</a></li>
+        
+        <li><a href="/en/blog/" aria-current="page">Articles</a></li>
+        
+        <li><a href="/en/about/">About</a></li>
+        
+        <li><a href="/en/contact/">Contact</a></li>
+        
+        <li class="sprache"><a href="/" hreflang="de" lang="de" title="Deutsche Fassung">Deutsch</a></li>
+      </ul>
+    </nav>
+  </div></div>
+</header>
+<main id="inhalt">
+<article class="art">
+  <header class="wrap art-kopf"><div class="g12">
+    <p class="art-meta">
+      <a href="/en/blog/">Articles</a><span>Development</span>
+      <time datetime="2026-12-18">18 December 2026</time><span>12 min read</span>
+    </p>
+    <h1 class="art-h1">Power Pages threw a 500? Server-side diagnostics now land in your Application Insights (preview)</h1>
+    <p class="art-lead">Two site settings export Power Pages server telemetry to your own Application Insights resource: requests, traces, exceptions, dependencies, auth events.</p>
+  </div></header>
+
+  <div class="wrap"><div class="g12 art-raster">
+    <aside class="art-toc" aria-label="Contents">
+      <p class="art-toc-l">Contents</p>
+      <ol id="toc"></ol>
+    </aside>
+    <div class="art-body tw" id="artikel">
+      
+<div class="prose prose-lg max-w-none mb-8">
+  <p class="text-xl text-gray-700 leading-relaxed">Your Power Pages site returns a 500, or it feels slow, and all you see is what the browser saw. What happened on the server? Until now the answers were scattered: the DevTools extension shows Liquid and Web API details, but only live, while you watch, and only in Edge against private sites. Diagnostic logs written through the Power Platform admin center end up as blobs in Azure Storage. Website Error Logs cover part of the picture. None of it is a queryable history you can go back to.</p>
+</div>
+  <p class="text-gray-700 leading-relaxed mb-6">There is now a documented path that closes exactly this gap: Power Pages server diagnostics with Application Insights, in preview. Two site settings connect your website to an Application Insights resource you own, and server-side telemetry starts landing in queryable tables: requests, traces from Server Logic and Liquid, exceptions, dependency calls, and sign-in and sign-out events.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Status of this article: the feature is preview, and I re-checked the documentation on 18 December 2026, when it was still preview. I set up both site settings in a test portal on 16 December 2026 and verified the values. The Kusto queries below are syntax-checked against the reference documentation. Where I observed telemetry myself, the observation is marked with the test it came from.</p>
+<section class="mb-16">
+  <h2 id="what-this-feature-is-and-what-it-is-not" class="text-3xl font-bold mb-6 text-gray-900">What this feature is, and what it is not</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">It is server-side telemetry. Power Pages exports what happens inside the website's server processing to an Application Insights resource, configured entirely through site settings.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">It is explicitly not the Data export experience you know from the Power Platform admin center. The documentation is clear that this integration is not configured through Data export. If you were looking for the export options in the admin center, that is a different feature.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">It is also not browser telemetry. There is no JavaScript snippet to install, and no browser page views, browser exceptions, or client-side interactions are collected here. Client-side telemetry is a separate topic with its own setup, covered in <a href="https://learn.microsoft.com/power-pages/go-live/telemetry-monitoring" class="underline" target="_blank" rel="noopener">Set up telemetry monitoring</a>. This article is the server half of the picture.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">The prerequisites, all of them quick:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li>An Azure subscription with an Application Insights resource.</li>
+    <li><strong>Local authentication enabled</strong> on that resource. This integration uses connection-string-based ingestion; Entra-authenticated ingestion is not supported for it.</li>
+    <li>The <strong>complete connection string</strong>, not just the instrumentation key.</li>
+    <li>Permissions to manage the website's site settings.</li>
+  </ul>
+  <p class="text-gray-700 leading-relaxed mb-6">One role you do NOT need: the Monitoring Metrics Publisher role for the website's application identity is not required for this integration.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">And one cost note, straight from the documentation: Application Insights ingestion and retention can incur Azure charges. Review the pricing, configure retention and cost controls for your resource, and select only the telemetry categories you need. The category list below makes that easy, because each category maps to its own table.</p>
+</section>
+<section class="mb-16">
+  <h2 id="setup-two-site-settings-both-required" class="text-3xl font-bold mb-6 text-gray-900">Setup: two site settings, both required</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Open the Power Pages management app for the environment with your website, go to <strong>Website</strong> &gt; <strong>Site Settings</strong>, and create these two records for the website you want to monitor:</p>
+  <table class="w-full border-collapse bg-white rounded-xl overflow-hidden mb-6">
+    <thead>
+      <tr>
+        <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Name</th>
+        <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">AppInsights/ConnectionString</code></td>
+        <td class="p-4">The complete connection string of your Application Insights resource</td>
+      </tr>
+      <tr>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">AppInsights/EnabledTelemetryTypes</code></td>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">Requests,Traces,Exceptions,Dependencies,AuthEvents</code> (or <code class="bg-gray-100 px-1 rounded font-mono text-xs">All</code>, or any subset)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="text-gray-700 leading-relaxed mb-6">The rules that matter:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li><strong>Both settings are required.</strong> A connection string alone exports nothing. If <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">EnabledTelemetryTypes</code> is missing or empty, no categories are enabled.</li>
+    <li><strong>One record per setting name per website.</strong> Configure each website separately.</li>
+    <li>After changing site settings, the portal serves cached configuration until the cache refreshes. In my test portal I triggered a cache clear after setting the values; on a live site, plan for the propagation time or invalidate explicitly.</li>
+  </ul>
+  <p class="text-gray-700 leading-relaxed mb-6">The telemetry types map to Application Insights tables like this:</p>
+  <table class="w-full border-collapse bg-white rounded-xl overflow-hidden mb-6">
+    <thead>
+      <tr>
+        <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Setting value</th>
+        <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">Table</th>
+        <th class="p-4 text-left font-semibold" style="background: #2563eb; color: #fff;">What lands there</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">Requests</code></td>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">requests</code></td>
+        <td class="p-4">Completed server requests: URL, HTTP status code, duration</td>
+      </tr>
+      <tr>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">Traces</code></td>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">traces</code></td>
+        <td class="p-4">Messages from <code class="bg-gray-100 px-1 rounded font-mono text-xs">Server.Logger.Log</code>, <code class="bg-gray-100 px-1 rounded font-mono text-xs">Server.Logger.Warn</code>, <code class="bg-gray-100 px-1 rounded font-mono text-xs">Server.Logger.Error</code>, and the Liquid <code class="bg-gray-100 px-1 rounded font-mono text-xs">log</code> tag</td>
+      </tr>
+      <tr>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">Exceptions</code></td>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">exceptions</code></td>
+        <td class="p-4">Runtime errors from the supported Power Pages error-reporting paths</td>
+      </tr>
+      <tr>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">Dependencies</code></td>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">dependencies</code></td>
+        <td class="p-4">Instrumented calls to Dataverse, SharePoint, Azure Blob Storage, Power Automate, and supported Server Logic HTTP and connector operations</td>
+      </tr>
+      <tr>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">AuthEvents</code></td>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">customEvents</code></td>
+        <td class="p-4">Sign-in and sign-out events named <code class="bg-gray-100 px-1 rounded font-mono text-xs">PortalAuthenticationEvent</code></td>
+      </tr>
+      <tr>
+        <td class="p-4"><code class="bg-gray-100 px-1 rounded font-mono text-xs">All</code></td>
+        <td class="p-4">all of the above</td>
+        <td class="p-4">Every supported category</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="text-gray-700 leading-relaxed mb-6">One sentence from the documentation is worth remembering: category selection controls export, not the features available on the website. Selecting <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Traces</code> does not enable Server Logic. It only decides what gets exported.</p>
+</section>
+<section class="mb-16">
+  <h2 id="one-filter-before-every-query" class="text-3xl font-bold mb-6 text-gray-900">One filter before every query</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Every query below filters on:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>cloud_RoleInstance == "PowerPages Data Export"</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">That is the marker that separates Power Pages server telemetry from everything else in your resource. If the resource receives telemetry from multiple websites, filter additionally on <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">customDimensions.PortalId</code>. The website context fields live in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">customDimensions</code>: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">PortalId</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">EnvironmentId</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">PortalVersion</code>, and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">CorrelationId</code>.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Records appear only for enabled categories, only after matching website activity, and ingestion takes time. If a query returns nothing right after you clicked through the site, wait a couple of minutes before you diagnose the setup.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Observed on 16 December 2026 in the test portal: the first page visits landed within a couple of minutes. <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">GET /blogtest-teaser2/</code> shows up with status 200 and a duration of 268 ms, next to its asset calls and the portal's own service calls. The <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">WebsiteId</code> column carries the portal id, and the <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">cloud_RoleInstance</code> filter keeps this traffic separate from everything else in the resource. One surprise worth knowing: the platform's own health probe hits the site root every five minutes and shows up as a <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">GET /</code> row with status 302, the private-site redirect to sign-in. That is real traffic, just not user traffic.</p>
+</section>
+<section class="mb-16">
+  <h2 id="queries-that-answer-the-questions-you-actually-have" class="text-3xl font-bold mb-6 text-gray-900">Queries that answer the questions you actually have</h2>
+  <h3 class="text-xl font-bold text-gray-900 mb-2">What did the site do in the last hours?</h3>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>requests
+| where timestamp &gt; ago(2h)
+| where cloud_RoleInstance == "PowerPages Data Export"
+| extend WebsiteId = tostring(customDimensions.PortalId),
+         CorrelationId = tostring(customDimensions.CorrelationId)
+| project timestamp, name, url, resultCode, duration, success, WebsiteId, CorrelationId, operation_Id
+| order by timestamp desc
+| take 100</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">One row per completed server request: the URL, the status code, the duration in milliseconds, and whether it succeeded (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">true</code> for status codes below 400). Query parameter names and values in exported URLs are redacted; path segments stay visible. Two honest limits: request telemetry measures server processing, not browser rendering or the full user-perceived page load. And it only covers requests the platform instruments.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">For the classic "what is broken" view, add <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">| where success == false</code>. That is the documentation's reference query for failed requests.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Observed on 16 December 2026: the deliberately broken route (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">GET /blogtest-gibtsnicht/</code>) shows up as a row with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">success == false</code> and status 404. The same view also carries the everyday noise (favicon 404s) and, from the test run, two earlier failures. And it demonstrates the redaction with our own eyes: the query parameters of one failed <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/_api/</code> call appear in the URL column as <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">[REDACTED-QueryParamKey]=[REDACTED-QueryParamValue]</code>.</p>
+  <h3 class="text-xl font-bold text-gray-900 mb-2">What did my Server Logic and Liquid templates log?</h3>
+  <p class="text-gray-700 leading-relaxed mb-6">This is the query that makes <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Server.Logger</code> and the Liquid <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">log</code> tag visible after the fact, which is the whole point for anyone debugging a portal without being able to watch it live:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>traces
+| where timestamp &gt; ago(2h)
+| where cloud_RoleInstance == "PowerPages Data Export"
+| extend Source = tostring(customDimensions.Source),
+         LogLevel = tostring(customDimensions.LogLevel),
+         RequestPath = tostring(customDimensions.RequestPath),
+         CorrelationId = tostring(customDimensions.CorrelationId)
+| where Source in ("ServerLogic", "Liquid")
+| project timestamp, severityLevel, message, Source, LogLevel, RequestPath, CorrelationId
+| order by timestamp desc
+| take 100</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6"><code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Source</code> says whether the message came from Server Logic or a Liquid template, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">severityLevel</code> carries Information/Warning/Error, and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">RequestPath</code> ties the message to the request that produced it.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">One warning from the documentation, and it is the most important sentence in this section: <strong>custom log text is not automatically redacted.</strong> Do not put passwords, access tokens, or any sensitive data into log messages. The redaction you get elsewhere does not apply here.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Observed on 16 December 2026: every render of the teaser page produced exactly four trace rows. Three carry <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Source</code> = <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">ServerLogic</code> with severityLevel 1, 2 and 3 (LogLevel Info, Warning, Error), the messages written by <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Server.Logger</code>. One carries <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Source</code> = <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Liquid</code>, the template's <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">log</code> tag. <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">RequestPath</code> holds <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">/blogtest-teaser2/</code> on all four rows, so every message stays attached to the request that produced it.</p>
+  <h3 class="text-xl font-bold text-gray-900 mb-2">What failed with an exception?</h3>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>exceptions
+| where timestamp &gt; ago(24h)
+| where cloud_RoleInstance == "PowerPages Data Export"
+| extend ErrorType = tostring(customDimensions.ErrorType),
+         ExceptionType = tostring(customDimensions.ExceptionType),
+         ErrorMessage = tostring(customDimensions.ErrorMessage),
+         RequestPath = tostring(customDimensions.RequestPath),
+         CorrelationId = tostring(customDimensions.CorrelationId)
+| project timestamp, type, outerMessage, ErrorType, ExceptionType, ErrorMessage, RequestPath, CorrelationId, operation_Id
+| order by timestamp desc
+| take 100</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">Two limits are documented and worth knowing before you rely on this table:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li><strong>No call stacks.</strong> Exported exception payloads omit them. You get the exception details, the request context, and related telemetry instead.</li>
+    <li><strong>Messages are normalized.</strong> The exception message is reduced to a single line and limited to 1,024 characters before type information is added to the exported summary. Long messages are cut.</li>
+  </ul>
+  <p class="text-gray-700 leading-relaxed mb-6">Note that <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Server.Logger.Error</code> writes to <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">traces</code> (previous query), not to <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">exceptions</code>. The exceptions table fills from real runtime errors on supported paths.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Not observed, and marked as docs only: no runtime exception was triggered on a supported error path in this test window, and none was built artificially. The two limits above are documented behavior from the Microsoft article; the query above shows the columns a real exception would fill.</p>
+  <h3 class="text-xl font-bold text-gray-900 mb-2">Which outbound calls happened, and which were slow?</h3>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>dependencies
+| where timestamp &gt; ago(24h)
+| where cloud_RoleInstance == "PowerPages Data Export"
+| extend WebsiteId = tostring(customDimensions.PortalId),
+         CorrelationId = tostring(customDimensions.CorrelationId),
+         EntityLogicalName = tostring(customDimensions.EntityLogicalName),
+         Cached = tostring(customDimensions.Cached),
+         ResourceType = tostring(customDimensions.ResourceType),
+         ResourceName = tostring(customDimensions.ResourceName)
+| project timestamp, type, name, target, data, duration,
+          success, resultCode, EntityLogicalName, Cached,
+          ResourceType, ResourceName, WebsiteId, CorrelationId
+| order by timestamp desc
+| take 100</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">This covers instrumented calls to Dataverse, SharePoint, Azure Blob Storage, Power Automate, and supported Server Logic HTTP and Power Platform connector operations. Dataverse rows carry details like the entity logical name and cache state. Two documented limits: it covers instrumented operations, not every network call the platform makes, and a Power Automate dependency describes the website's call to a flow, not the flow's run history or action-level diagnostics.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Partially observed on 16 December 2026: the same page render produced Dataverse dependency rows inside <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">dependencies</code>, with the messages <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">RetrieveMultiple</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Retrieve</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">RetrieveEntity</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">RetrieveProvisionedLanguages</code>, visible in the correlation query further down. The duration and success columns of the dedicated dependencies query were not captured separately; the rows themselves are observed.</p>
+  <h3 class="text-xl font-bold text-gray-900 mb-2">Who signed in and out?</h3>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>customEvents
+| where timestamp &gt; ago(24h)
+| where cloud_RoleInstance == "PowerPages Data Export"
+| where name == "PortalAuthenticationEvent"
+| extend Action = tostring(customDimensions.Action),
+         Provider = tostring(customDimensions.Provider),
+         AuthenticationType = tostring(customDimensions.AuthenticationType),
+         AuthenticationProtocol = tostring(customDimensions.AuthenticationProtocol),
+         CorrelationId = tostring(customDimensions.CorrelationId)
+| project timestamp, Action, Provider, AuthenticationType,
+          AuthenticationProtocol, user_AuthenticatedId, CorrelationId
+| order by timestamp desc
+| take 100</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">Sign-in and sign-out actions, with provider and protocol context and the authenticated user id. The documented limit: this is not a complete authentication audit log. It does not cover every authentication attempt or identity-provider event. For a real audit trail, the platform's auditing and sign-in logs remain the source.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Observed on 16 December 2026: a sign-out and the sign-in that followed produced <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">PortalAuthenticationEvent</code> rows with <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Action</code> = <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">logOut</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">logIn</code>, the authenticated user id and the provider context (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Local Auth</code>, type <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">external</code>). One observation to keep in mind: the sign-in produced two rows in the same second, one with the provider filled in and one without. The documentation does not explain the pair, so read the table as at least one row per action, not exactly one.</p>
+</section>
+<section class="mb-16">
+  <h2 id="following-one-request-across-all-tables" class="text-3xl font-bold mb-6 text-gray-900">Following one request across all tables</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">When a single page load went wrong, the interesting question is: what happened during this request, everywhere? The anchor is <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">customDimensions.CorrelationId</code>. Find the request in <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">requests</code>, copy its correlation id, and union it across all five tables:</p>
+  <pre class="bg-gray-800 text-white p-4 rounded-lg mb-6 overflow-x-auto text-sm"><code>let requestCorrelationId = "&lt;request-correlation-id&gt;";
+union withsource=TelemetryTable
+    requests, traces, exceptions, dependencies, customEvents
+| where timestamp &gt; ago(24h)
+| where cloud_RoleInstance == "PowerPages Data Export"
+| where tostring(customDimensions.CorrelationId) == requestCorrelationId
+| extend Summary = coalesce(message, outerMessage, name),
+         WebsiteId = tostring(customDimensions.PortalId)
+| project timestamp, TelemetryTable, Summary, WebsiteId,
+          operation_Id, operation_ParentId, customDimensions
+| order by timestamp asc</code></pre>
+  <p class="text-gray-700 leading-relaxed mb-6">The result is one chronological story: the request row, the trace rows your Server Logic and Liquid code produced inside that request, any exception, the dependency calls it made.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Two cautions, both documented. First, correlation is only available when the telemetry producer supplies the identifier; not every record has a correlation id or all context fields. Second, and this one bites: Application Insights and OpenTelemetry also populate <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">operation_Id</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">operation_ParentId</code> from the activity context. <strong>Those are not the Power Pages CorrelationId.</strong> Do not treat them as interchangeable, and do not assume every exported record belongs to a complete distributed trace.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">Observed on 16 December 2026: a single CorrelationId (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">819bc038-…</code>) pulled 27 rows across <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">requests</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">dependencies</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">traces</code> for one teaser-page render, in chronological order. The same result set shows the caution about <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">operation_Id</code> with live data: on those rows <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">operation_Id</code> holds a different value (<code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">10e8d462…</code>) than the CorrelationId the query filtered on, exactly as the documentation warns.</p>
+</section>
+<section class="mb-16">
+  <h2 id="the-limits-collected" class="text-3xl font-bold mb-6 text-gray-900">The limits, collected</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">In one place, because they decide whether this tool fits your problem:</p>
+  <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-5">
+    <li><strong>Preview.</strong> Documentation is prerelease and subject to change. Re-check before you build anything durable on it, and re-check before this article ages.</li>
+    <li><strong>No call stacks</strong> in exceptions; messages capped at 1,024 characters, single line.</li>
+    <li><strong>Query parameters redacted</strong> in request URLs; paths visible.</li>
+    <li><strong>AuthEvents are sign-in/sign-out only</strong>, not a full authentication audit log.</li>
+    <li><strong>Dependencies cover instrumented operations</strong>, not every network call; Power Automate rows describe the call to the flow, not the flow's internals.</li>
+    <li><strong>Requests measure server processing</strong>, not browser rendering or full page-load time.</li>
+    <li><strong>Custom log text is not redacted.</strong> Never log secrets.</li>
+    <li><strong>Category selection controls export, not features.</strong></li>
+    <li><strong>Costs:</strong> ingestion and retention can incur Azure charges. Select only the categories you need, set retention, and put cost controls on the resource.</li>
+  </ul>
+</section>
+<section class="mb-16">
+  <h2 id="where-this-fits" class="text-3xl font-bold mb-6 text-gray-900">Where this fits</h2>
+  <p class="text-gray-700 leading-relaxed mb-6">Microsoft's logging and monitoring overview splits Power Pages observability into layers: traffic analytics, client-side telemetry, server diagnostics, diagnostic logs in Azure Storage, WAF logs, platform auditing, and activity logs. This feature is the server-diagnostics layer, and it was the thinnest one for a long time: the DevTools extension stays the right tool while you develop, because it shows you live what the server is doing this second. What it never was, is a history. With Application Insights in the picture, the history becomes queryable, correlatable, and retainable for as long as your resource keeps it.</p>
+  <p class="text-gray-700 leading-relaxed mb-6">The combination that works for me: DevTools extension for development-time debugging, Application Insights for everything after the fact, and the platform's auditing and activity logs for the compliance view.</p>
+</section>
+<section class="mb-16">
+  <h2 class="text-2xl font-bold mb-6 text-gray-900">Sources</h2>
+  <ul class="space-y-2 text-sm text-gray-600 list-disc pl-5">
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/go-live/monitor-server-diagnostics-application-insights" class="underline" target="_blank" rel="noopener">Monitor Power Pages server diagnostics with Application Insights (preview)</a>: site settings, telemetry categories, queries and limits (checked 18 December 2026, still preview)</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/admin/logging-monitoring-overview" class="underline" target="_blank" rel="noopener">Logging and monitoring overview</a>: the observability layers this feature sits in</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/go-live/telemetry-monitoring" class="underline" target="_blank" rel="noopener">Set up telemetry monitoring (client-side)</a>: the browser half of the picture</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/server-objects" class="underline" target="_blank" rel="noopener">Server objects: Server.Logger</a>: the log methods behind the traces table</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/liquid/liquid-objects#log" class="underline" target="_blank" rel="noopener">Liquid objects: log tag</a>: the template-side log tag</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/configure/devtools-addon" class="underline" target="_blank" rel="noopener">DevTools browser extension</a>: the development-time tool this complements</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/power-pages/admin/view-portal-error-log" class="underline" target="_blank" rel="noopener">View portal error logs (blob)</a>: the blob-based error logs</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/azure-monitor/fundamentals/cost-usage" class="underline" target="_blank" rel="noopener">Azure Monitor cost and usage</a>: the cost note in this article</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/azure-monitor/app/connection-strings" class="underline" target="_blank" rel="noopener">Find your connection string</a>: where the connection string comes from</li>
+  </ul>
+</section>
+
+    </div>
+  </div></div>
+
+  <div class="wrap"><div class="g12">
+    <aside class="art-cta">
+      <p class="art-cta-t">Opening Dynamics 365 to the outside world, securely</p>
+      <p>From the data model to the portal for external users: Dynamics 365 Sales, Customer Service and Field Service, Dataverse, Power Automate, Power Pages. Solution architecture, delivery or review, in your team or your partner&#39;s team.</p>
+      <p class="btns"><a class="btn" href="/en/services/dynamics-365-crm/">About delivery</a><a class="txtlink" href="/en/contact/">Get in touch</a></p>
+    </aside>
+    <footer class="art-autor">
+      <img src="/assets/img/tino-rabe-640.jpg" width="96" height="96" alt="" loading="lazy">
+      <p><b>Tino Rabe</b>Dynamics 365 CRM &amp; Power Platform Consultant · Power Pages Specialist<span>Former Microsoft MVP for Power Pages</span></p>
+      <p class="art-ki">This post was written with AI assistance. The idea, the concept and the experience come from my project work, and every technical claim is verified by me, much of it reproduced in a live portal.</p>
+    </footer>
+  </div></div>
+</article>
+<script src="/assets/js/toc.js?v=a5959938" defer></script>
+
+</main>
+<footer class="site">
+  <div class="wrap"><div class="g12">
+    <div class="f1"><a class="wm" href="/en/">Tino Rabe<i></i></a></div>
+    <div class="f2">
+      <p>Dynamics 365 CRM &amp; Power Platform consultant · Power Pages specialist</p>
+      <p>Weekly in English: Power Pages Weekly and the newsletter “Power Pages Pro” on <a href="https://www.linkedin.com/in/tinorabe/" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div class="f3">
+      <p><a href="mailto:tino@amingi.net">tino@amingi.net</a><br><a class="footer-tel" href="tel:+4943489190633">+49 4348 9190633</a><br><a href="https://www.linkedin.com/in/tinorabe/" rel="noopener">LinkedIn</a></p>
+      <p><a href="/impressum/" hreflang="de">Legal notice (Amingi, owner Tino Rabe), in German</a><br><a href="/datenschutz/" hreflang="de">Privacy policy, in German</a><br><a href="#" data-cookie-settings>Cookie settings</a></p>
+    </div>
+  </div></div>
+</footer>
+
+<div id="cookie-consent" class="consent" role="dialog" aria-live="polite" aria-label="Cookie settings" hidden>
+  <div class="wrap">
+    <p>May I use Microsoft Clarity to analyse how visitors use this site? Clarity is only loaded if you agree. You can change your choice at any time under “Cookie settings” at the bottom of the page. <a href="/datenschutz/#clarity" hreflang="de">More in the privacy policy (in German)</a>.</p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn" id="cookie-consent-decline">Decline</button>
+      <button type="button" class="consent-btn accept" id="cookie-consent-accept">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'trcookieconsent';
+    var LIVE = /(^|\.)tinorabe\.de$/.test(location.hostname);
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    function loadClarity() {
+      if (!LIVE || window.clarity) return;
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zgn6w74y83");
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    }
+    function dropCookies() {
+      ['_clck', '_clsk'].forEach(function (n) {
+        document.cookie = n + '=; Max-Age=0; path=/';
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+      });
+    }
+    function banner(show) { var el = document.getElementById('cookie-consent'); if (el) el.hidden = !show; }
+    function accept() { set('granted'); banner(false); loadClarity(); }
+    function decline() {
+      var was = get() === 'granted';
+      set('denied'); banner(false);
+      if (was) {
+        // Widerruf: Clarity löscht seine Cookies und beendet die Erfassung; danach neu laden, damit das Skript nicht mehr läuft
+        if (typeof window.clarity === 'function') window.clarity('consent', false);
+        dropCookies();
+        setTimeout(function () { location.reload(); }, 300);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var s = get();
+      if (s === 'granted') loadClarity(); else if (s !== 'denied') banner(true);
+      var a = document.getElementById('cookie-consent-accept');
+      var d = document.getElementById('cookie-consent-decline');
+      if (a) a.addEventListener('click', accept);
+      if (d) d.addEventListener('click', decline);
+      document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); banner(true); });
+      });
+    });
+  })();
+</script>
+
+<script src="/assets/js/anim.js?v=c846a427" defer></script>
+</body>
+</html>

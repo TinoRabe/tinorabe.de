@@ -19,6 +19,15 @@
       <link>https://tinorabe.de/en/blog/</link>
     </image>
     <item>
+      <title><![CDATA[Power Pages threw a 500? Server-side diagnostics now land in your Application Insights (preview)]]></title>
+      <link>https://tinorabe.de/en/blog/power-pages-appinsights-server-diagnostics/</link>
+      <guid isPermaLink="true">https://tinorabe.de/en/blog/power-pages-appinsights-server-diagnostics/</guid>
+      <description><![CDATA[Two site settings export Power Pages server telemetry to your own Application Insights resource: requests, traces, exceptions, dependencies, auth events.]]></description>
+      <pubDate>18 December 2026</pubDate>
+      <dc:creator>Tino Rabe</dc:creator>
+      <category>Development</category>
+    </item>
+    <item>
       <title><![CDATA[Power Pages 9.8.10 now checks linked tables per record. What changed on your site?]]></title>
       <link>https://tinorabe.de/en/blog/power-pages-9810-web-api-linked-table-checks/</link>
       <guid isPermaLink="true">https://tinorabe.de/en/blog/power-pages-9810-web-api-linked-table-checks/</guid>
